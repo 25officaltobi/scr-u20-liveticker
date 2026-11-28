@@ -201,14 +201,40 @@ const SCR_LICENSED_PLAYERS=[["ALBERT","Arel",7,"F",0,0,"L"],["BENDL","Leander",4
 const EHC80_NUERNBERG_PLAYERS=[["ADAM","Michael",28,"D",78,176,"L"],["DÜNKEL","Leon",15,"D",0,0,"R"],["ENGEL","Sebastian",36,"G",52,170,"L"],["GADEN","Lano",21,"D",72,178,"L"],["GRINSTADT","Alexander",8,"F",67,170,"L"],["KAPUSI","Mate",11,"F",74,183,"L"],["KLEIN","Julien",10,"F",69,176,"L"],["KLEIN","Leon",17,"F",64,182,"L"],["KLEUKER","Chilian",3,"D",0,0,"L"],["KLIMMT","Jamie",14,"F",69,175,"L"],["KNORR","Ewald",20,"D",74,178,"R"],["KÖCK","Tobias",37,"D",0,0,"R"],["KOSA","Bence",34,"F",0,0,"L"],["KRAUTLOHER","Jonas",30,"G",0,0,"L"],["LINKE","Clemens",1,"G",0,0,"L"],["MAUL","Patrick",13,"F",0,0,"L"],["MILLER","Jaroslav",25,"D",70,177,"L"],["MILLER","Patrick",9,"F",75,177,"R"],["QUINDT","Robert",33,"F",0,0,"L"],["RESTER","Jack",4,"D",0,0,"L"],["ROSSEL","Kai",27,"D",0,0,"L"],["SALITERNIG","Florian",23,"F",73,176,"L"],["SCHMIDT","Julian",19,"F",79,172,"L"],["SCHULZE","Clemens",29,"G",71,182,"L"],["SÖHNLEIN","Raffael",18,"F",72,174,"L"],["TREMMEL","Luis",22,"F",76,188,"L"],["UNHOLZER","Jakob",6,"D",73,181,"L"],["VARGA","Matyas",16,"F",75,174,"L"],["WEINER","Max",35,"D",0,0,"R"],["WENZEL","Lucas",7,"D",69,180,"L"],["ZELENKO","Andrej",24,"D",75,175,"L"]].map(([surname,first,number,pos,weight,height,hand])=>({surname,first,number,pos,weight,height,hand,name:first+" "+surname}));
 const $=id=>document.getElementById(id);let db,auth,state={},activeLine=1;const periodName=p=>p==="OT"?"Verlängerung":p==="SO"?"Penaltyschießen":p+". Drittel";
 const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function ejectedPlayerKeys(team){
+ const penalties={};
+ for(const ev of Object.values(state.events||{})){
+  if(ev.kind!=="penalty"||ev.scoreTeam!==team)continue;
+  const number=String(ev.playerNumber||"").trim();
+  const raw=String(ev.playerName||ev.player||"").trim();
+  const parsed=raw.match(/^#?(\\d+)\\s+(.+)$/);
+  const key=number?"#"+number:(parsed?("#"+parsed[1]):raw.toLocaleLowerCase("de-DE"));
+  if(!key)continue;
+  const minutes=Number(ev.minutes||((String(ev.body||"").match(/(\\d+)\\s*Minuten?/i)||[])[1]||0));
+  const entry=penalties[key]||(penalties[key]={hasFive:false,hasTwenty:false});
+  if(minutes===5)entry.hasFive=true;
+  if(minutes===20)entry.hasTwenty=true;
+ }
+ return new Set(Object.entries(penalties).filter(([,v])=>v.hasFive&&v.hasTwenty).map(([k])=>k));
+}
+function playerOption(p,ejected){
+ const key="#"+String(p.number||"");
+ const out=ejected.has(key);
+ const label="#"+safe(p.number)+" "+safe(p.name)+(out?" · SPIELDAUER":"");
+ return '<option value="'+key+' '+safe(p.name)+'"'+(out?" disabled":"")+'>'+(out?label.replace(/[\\s\\S]/g,ch=>ch+"̶"):label)+'</option>';
+}
 function refreshEventPlayerSelects(){
  const homePlayers=Object.values((state.lineups&&state.lineups.home&&state.lineups.home.players)||{});
  const awayPlayers=Object.values((state.lineups&&state.lineups.away&&state.lineups.away.players)||{});
- const team=$("gt").value;
- const options=team==="home"?homePlayers:awayPlayers;
- for(const id of ["scorer","assist1","assist2"]){const el=$(id);if(!el)continue;const first=id==="scorer"?"Spieler auswählen":"Kein Assist";el.innerHTML='<option value="">'+first+'</option>'+options.map(p=>'<option value="#'+safe(p.number)+' '+safe(p.name)+'">#'+safe(p.number)+' '+safe(p.name)+'</option>').join("");}
- const psTeam=$("psTeam")?.value||"home";const psRoster=psTeam==="home"?homePlayers:awayPlayers;const psPlayer=$("psPlayer");if(psPlayer){const old=psPlayer.value;psPlayer.innerHTML='<option value="">Spieler auswählen</option>'+psRoster.map(p=>'<option value="#'+safe(p.number)+' '+safe(p.name)+'">#'+safe(p.number)+' '+safe(p.name)+'</option>').join("");if([...psPlayer.options].some(o=>o.value===old))psPlayer.value=old;}const penaltyTeam=$("pt").value;const pen=penaltyTeam==="home"?homePlayers:awayPlayers;
- const player=$("player");if(player)player.innerHTML='<option value="">Spieler auswählen</option>'+pen.map(p=>'<option value="#'+safe(p.number)+' '+safe(p.name)+'">#'+safe(p.number)+' '+safe(p.name)+'</option>').join("");
+ const fill=(el,players,team,placeholder)=>{if(!el)return;const old=el.value,ejected=ejectedPlayerKeys(team);el.innerHTML='<option value="">'+placeholder+'</option>'+players.map(p=>playerOption(p,ejected)).join("");if([...el.options].some(o=>o.value===old&&!o.disabled))el.value=old;};
+ const team=$("gt").value,options=team==="home"?homePlayers:awayPlayers;
+ fill($("scorer"),options,team,"Spieler auswählen");
+ fill($("assist1"),options,team,"Kein Assist");
+ fill($("assist2"),options,team,"Kein Assist");
+ const psTeam=$("psTeam")?.value||"home";
+ fill($("psPlayer"),psTeam==="home"?homePlayers:awayPlayers,psTeam,"Spieler auswählen");
+ const penaltyTeam=$("pt").value;
+ fill($("player"),penaltyTeam==="home"?homePlayers:awayPlayers,penaltyTeam,"Spieler auswählen");
 }
 function render(d){
 state=d||{};

@@ -263,6 +263,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(105,181,255,.45);
  #livePanel #feed>.timeline-card .penalty-player-image{width:35%;opacity:.9}
 }
 
+
+#livePanel #feed>.timeline-card.neutral{width:100%;max-width:100%;justify-self:stretch}
+#livePanel #feed>.timeline-card.neutral:after{left:50%;right:auto;transform:translateX(-50%);top:-7px}
+#livePanel #feed>.timeline-card.neutral.event{margin-top:12px}
+@media(max-width:600px){#livePanel #feed>.timeline-card.neutral{width:100%;max-width:100%}#livePanel #feed>.timeline-card.neutral:after{top:-8px}}
 </style></head><body><main class="wrap">
 <div class="top"><span>SC RIESSERSEE · U20</span><span class="live">LIVETICKER</span></div>
 <section class="card"><div class="teams"><div class="team"><img id="hl" class="logo" src="https://placehold.co/120x120/ffffff/17243a?text=SCR"><div id="hn">SC Riessersee</div></div><div id="score" class="score">0 : 0</div><div class="team"><img id="al" class="logo" src="https://placehold.co/120x120/ffffff/17243a?text=GAST"><div id="an">Gastteam</div></div></div><div class="clock"><strong id="clock">00:00</strong><span id="period" class="muted">1. Drittel · Spielzeit</span><strong id="gameStatusText" style="display:none;font-size:14px;letter-spacing:1px;margin-top:5px">SPIEL BEENDET</strong></div><div id="shootoutBoard" class="shootout-board" style="display:none"><b>PENALTYSCHIESSEN</b><div><span id="shootoutHomeName">SCR</span> <strong id="shootoutScore">0 : 0</strong> <span id="shootoutAwayName">GAST</span></div></div></section>
@@ -379,7 +384,7 @@ const entriesHtml=entries.map(([key,e])=>{
   const goalHome=e.goalHomeScore??(state.homeScore||0);const goalAway=e.goalAwayScore??(state.awayScore||0);
   return '<article class="goal-card '+(team||"away")+'"><div class="goal-copy"><div class="goal-meta">'+safe(e.periodLabel)+' · '+safe(e.time)+' · ('+safe(e.goalType||"EQ")+') <img src="'+safe(logo||teamLogoFor("away"))+'" alt=""></div><div class="goal-scorer">'+safe(scorer)+'</div><div class="goal-word">'+(team==="away"?"TOR!":"TOOOR!")+'</div><div class="goal-score">'+goalHome+' : '+goalAway+'</div><div class="goal-assists">Assist'+(assists.length>1?"s":"")+': '+safe(assists.join(" | ")||"Keine")+'</div><div class="event-actions">'+adminButtons+'</div></div><img class="goal-player" src="'+safe(playerImage)+'" alt=""></article>';
  }
- return '<article data-minute="'+minuteMark+'" class="timeline-card event" style="--event-color:'+eventColor(team)+'"><div class="eventtop"><div class="event-teamline">'+(logo?'<img class="event-logo" src="'+safe(logo)+'" alt="">':"")+'<b>'+safe(e.title)+'</b></div><div class="event-actions"><span class="eventtime">'+safe(e.periodLabel)+' · '+safe(e.time)+'</span>'+adminButtons+'</div></div><div class="body">'+safe(e.body)+'</div></article>';
+ return '<article data-minute="'+minuteMark+'" class="timeline-card event '+(team||"neutral")+'" style="--event-color:'+eventColor(team)+'"><div class="eventtop"><div class="event-teamline">'+(logo?'<img class="event-logo" src="'+safe(logo)+'" alt="">':"")+'<b>'+safe(e.title)+'</b></div><div class="event-actions"><span class="eventtime">'+safe(e.periodLabel)+' · '+safe(e.time)+'</span>'+adminButtons+'</div></div><div class="body">'+safe(e.body)+'</div></article>';
 }).join("");
 $("feed").innerHTML=entriesHtml||'<p class="muted">Noch keine Ereignisse.</p>';
 const socialPosts=Object.entries(state.socialPosts||{}).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));

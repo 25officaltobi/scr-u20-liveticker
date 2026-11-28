@@ -1,0 +1,12 @@
+{
+  "rules": {
+    "ticker": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'YBVoDl4JZHheze6gqxLlXMxs5qP2'"
+    },
+    "websiteData": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'YBVoDl4JZHheze6gqxLlXMxs5qP2'"
+    }
+  }
+}

@@ -174,6 +174,44 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(105,181,255,.45);
 #admin .admin-group-body>.grid{margin-bottom:10px}
 @media(max-width:600px){.wrap{padding:14px 10px 38px}.tabs{border-radius:11px;padding:6px}.tab{padding:11px 9px;font-size:11px}#admin details.admin-group>summary{padding:13px 12px}#admin details.admin-group>.admin-group-body{padding:12px}#admin>.grid{padding:11px}.event{padding:12px}}
 
+
+/* Fan-Liveticker: klarere Meldungskarten und bessere Lesbarkeit */
+#livePanel #feed{position:relative;display:flex;flex-direction:column;gap:12px;padding:4px 0 2px}
+#livePanel #feed:before{content:"";position:absolute;left:15px;top:14px;bottom:14px;width:2px;background:linear-gradient(180deg,rgba(105,181,255,.55),rgba(105,181,255,.06));pointer-events:none}
+#livePanel #feed>.event{position:relative;margin:0 0 0 34px;padding:15px 16px 15px 17px;border:1px solid rgba(180,205,232,.12);border-left:3px solid var(--event-color,#52647d);border-radius:12px;background:linear-gradient(145deg,rgba(22,39,61,.98),rgba(12,25,42,.98));box-shadow:0 5px 16px rgba(0,0,0,.16)}
+#livePanel #feed>.event:before{content:"";position:absolute;left:-27px;top:19px;width:10px;height:10px;border-radius:50%;background:var(--event-color,#52647d);border:3px solid #0c192a;box-shadow:0 0 0 1px var(--event-color,#52647d)}
+#livePanel #feed .eventtop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#livePanel #feed .event-teamline{gap:10px}
+#livePanel #feed .event-teamline b{font-size:14px;line-height:1.35;font-weight:800;color:#f2f7ff;letter-spacing:.01em}
+#livePanel #feed .event-logo{width:32px;height:32px;border-radius:9px;padding:4px;background:#fff;box-shadow:0 2px 7px #0002}
+#livePanel #feed .eventtime{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(160,190,220,.16);border-radius:7px;background:rgba(4,14,27,.55);padding:5px 8px;color:#b9cde3;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}
+#livePanel #feed .event .body{margin:10px 0 0 42px;color:#d4e0ef;font-size:14px;line-height:1.55;white-space:pre-line}
+#livePanel #feed .event-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#livePanel #feed .event-actions button{font-size:11px;padding:6px 9px;min-height:30px}
+#livePanel #feed>.goal-card,#livePanel #feed>.penalty-card{margin-left:34px;border:1px solid rgba(255,255,255,.12);border-radius:14px;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+#livePanel #feed>.goal-card:before,#livePanel #feed>.penalty-card:before{content:"";position:absolute;left:-27px;top:21px;width:10px;height:10px;border-radius:50%;background:var(--goal-color,var(--penalty-color));border:3px solid #0c192a;box-shadow:0 0 0 1px rgba(255,255,255,.22)}
+#livePanel #feed>.goal-card .event-actions,#livePanel #feed>.penalty-card .event-actions{margin-top:8px}
+#livePanel #feed>.goal-card .goal-meta,#livePanel #feed>.penalty-card .penalty-meta{font-size:12px;letter-spacing:.025em}
+#livePanel #feed>.goal-card .goal-score{font-variant-numeric:tabular-nums;text-shadow:0 1px 0 rgba(255,255,255,.12)}
+#livePanel #feed>.goal-card .goal-assists{max-width:85%;text-shadow:0 1px 2px rgba(0,0,0,.16)}
+#livePanel #feed>.goal-card .goal-player,#livePanel #feed>.penalty-card .penalty-player-image{pointer-events:none}
+#livePanel #feed>p.muted{margin:0;padding:24px 16px;border:1px dashed rgba(160,190,220,.2);border-radius:12px;background:rgba(10,22,38,.35);text-align:center;color:#a9bdd4}
+@media(max-width:600px){
+ #livePanel #feed{gap:10px}
+ #livePanel #feed:before{left:10px}
+ #livePanel #feed>.event{margin-left:24px;padding:12px 11px 12px 12px}
+ #livePanel #feed>.event:before{left:-22px;top:17px}
+ #livePanel #feed .eventtop{align-items:flex-start;gap:8px}
+ #livePanel #feed .event-teamline{align-items:center}
+ #livePanel #feed .event-teamline b{font-size:13px}
+ #livePanel #feed .event-logo{width:28px;height:28px}
+ #livePanel #feed .eventtime{font-size:10px;padding:4px 6px}
+ #livePanel #feed .event .body{margin:9px 0 0;font-size:13px;line-height:1.5}
+ #livePanel #feed>.goal-card,#livePanel #feed>.penalty-card{margin-left:24px}
+ #livePanel #feed>.goal-card:before,#livePanel #feed>.penalty-card:before{left:-22px;top:18px}
+ #livePanel #feed>.goal-card .goal-assists{max-width:100%}
+}
+
 </style></head><body><main class="wrap">
 <div class="top"><span>SC RIESSERSEE · U20</span><span class="live">LIVETICKER</span></div>
 <section class="card"><div class="teams"><div class="team"><img id="hl" class="logo" src="https://placehold.co/120x120/ffffff/17243a?text=SCR"><div id="hn">SC Riessersee</div></div><div id="score" class="score">0 : 0</div><div class="team"><img id="al" class="logo" src="https://placehold.co/120x120/ffffff/17243a?text=GAST"><div id="an">Gastteam</div></div></div><div class="clock"><strong id="clock">00:00</strong><span id="period" class="muted">1. Drittel · Spielzeit</span><strong id="gameStatusText" style="display:none;font-size:14px;letter-spacing:1px;margin-top:5px">SPIEL BEENDET</strong></div><div id="shootoutBoard" class="shootout-board" style="display:none"><b>PENALTYSCHIESSEN</b><div><span id="shootoutHomeName">SCR</span> <strong id="shootoutScore">0 : 0</strong> <span id="shootoutAwayName">GAST</span></div></div></section>

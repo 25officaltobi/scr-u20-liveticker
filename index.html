@@ -328,6 +328,72 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(105,181,255,.45);
  #livePanel #feed>.goal-card .goal-copy,#livePanel #feed>.penalty-card .penalty-copy{padding-right:60px}
 }
 
+
+/* SCR-Liveticker: Haie-inspirierter Spieltagsaufbau */
+:root{--bg:#f2f5f8;--card:#fff;--line:#dce3eb;--muted:#66758a;--blue:#078fca;--scr-sky:#08aeeB;--scr-navy:#071d3c}
+body{background:#f2f5f8!important;color:#10243b!important}
+.wrap{max-width:980px;padding-top:22px}
+.top{color:#071d3c}
+.live{background:#08aeeB;color:#071d3c;border-radius:2px;font-weight:900}
+.card{background:#fff!important;border:1px solid #dce3eb!important;border-radius:4px!important;box-shadow:0 3px 14px rgba(7,29,60,.06);color:#10243b}
+.card h2,.card h3{color:#071d3c}
+.muted,.hint{color:#66758a!important}
+.teams{padding:10px 0 16px}
+.logo{background:#fff;border:1px solid #e1e7ee;border-radius:3px}
+.score{color:#071d3c}
+.clock{background:#071d3c!important;color:#fff;border-radius:3px}
+.clock .muted{color:#d5e0ed!important}
+.tabs{gap:0;border-bottom:3px solid #08aeeB;background:#fff;margin-top:18px}
+.tabs .tab{border:0!important;border-radius:0!important;background:#fff!important;color:#52647a!important;font-weight:900;letter-spacing:.045em;padding:15px 18px}
+.tabs .tab.active{background:#071d3c!important;color:#fff!important;box-shadow:none!important}
+#livePanel>.card{padding:0!important;overflow:hidden}
+#livePanel>.card>div:first-child{padding:20px 22px 4px}
+#livePanel>.card>h2{font-size:22px}
+#livePanel #feed{padding:0 22px 10px}
+#livePanel #feed>.event,#livePanel #feed>.goal-card,#livePanel #feed>.penalty-card{
+ display:grid;grid-template-columns:58px minmax(0,1fr);column-gap:18px;align-items:start;
+ width:100%;max-width:100%;min-width:0;margin:0;padding:22px 4px;
+ border:0;border-bottom:1px solid #e2e8ef;border-radius:0;background:#fff!important;
+ color:#10243b;box-shadow:none;text-align:left;position:relative
+}
+#livePanel #feed>.event:before,#livePanel #feed>.goal-card:before,#livePanel #feed>.penalty-card:before{
+ display:block!important;content:attr(data-ticker-time)!important;grid-column:1;grid-row:1;
+ position:static;width:auto;height:auto;padding:3px 0 0;border:0;border-radius:0;background:none;
+ color:#6b7b90;font-size:13px;font-weight:900;line-height:1.35;text-align:left;white-space:normal
+}
+#livePanel #feed>.event:after,#livePanel #feed>.goal-card:after,#livePanel #feed>.penalty-card:after{display:none!important}
+#livePanel #feed>.event .eventtop,#livePanel #feed>.event .body{grid-column:2}
+#livePanel #feed>.event .eventtop{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+#livePanel #feed>.event .event-teamline{justify-content:flex-start}
+#livePanel #feed>.event .event-teamline b{color:#071d3c;font-size:16px}
+#livePanel #feed>.event .body{margin:8px 0 0;color:#35465c;font-size:15px;line-height:1.55}
+#livePanel #feed>.event.home{border-left:3px solid #08aeeB}
+#livePanel #feed>.event.away{border-left:3px solid #d83a4b}
+#livePanel #feed>.goal-card,#livePanel #feed>.penalty-card{grid-template-columns:58px minmax(0,1fr);min-height:145px;padding:20px 4px}
+#livePanel #feed>.goal-card .goal-copy,#livePanel #feed>.penalty-card .penalty-copy{grid-column:2;grid-row:1;display:flex;align-items:flex-start;text-align:left;padding:0 105px 0 0;width:100%;background:transparent}
+#livePanel #feed>.goal-card .goal-meta,#livePanel #feed>.penalty-card .penalty-meta{display:none}
+#livePanel #feed>.goal-card .goal-word{font-size:clamp(25px,4vw,36px);color:#08aeeB;line-height:1.05}
+#livePanel #feed>.goal-card.away .goal-word{color:#d83a4b}
+#livePanel #feed>.goal-card .goal-scorer,#livePanel #feed>.penalty-card .penalty-player-name{color:#071d3c;font-size:19px;margin:0 0 5px}
+#livePanel #feed>.goal-card .goal-score{font-size:25px;color:#071d3c}
+#livePanel #feed>.goal-card .goal-assists{color:#52647a;text-align:left;margin-top:6px}
+#livePanel #feed>.penalty-card .penalty-word{font-size:28px;color:#d83a4b}
+#livePanel #feed>.penalty-card .penalty-minutes{font-size:24px;color:#071d3c}
+#livePanel #feed>.penalty-card .penalty-reason{font-size:14px;color:#52647a}
+#livePanel #feed>.goal-card .goal-player,#livePanel #feed>.penalty-card .penalty-player-image{right:4px;bottom:8px;top:auto;left:auto;width:94px;max-width:25%;height:125px;max-height:100%;object-fit:contain;opacity:1}
+#livePanel #feed>.goal-card .event-actions,#livePanel #feed>.penalty-card .event-actions{justify-content:flex-start}
+#livePanel #feed>p.muted{padding:24px 4px;color:#66758a}
+@media(max-width:600px){
+ .wrap{padding:12px 9px 28px}
+ .tabs .tab{padding:12px 9px;font-size:11px}
+ #livePanel>.card>div:first-child{padding:16px 14px 4px}
+ #livePanel #feed{padding:0 14px 8px}
+ #livePanel #feed>.event,#livePanel #feed>.goal-card,#livePanel #feed>.penalty-card{grid-template-columns:43px minmax(0,1fr);column-gap:10px;padding:17px 2px}
+ #livePanel #feed>.goal-card .goal-copy,#livePanel #feed>.penalty-card .penalty-copy{padding-right:72px}
+ #livePanel #feed>.goal-card .goal-player,#livePanel #feed>.penalty-card .penalty-player-image{width:66px;height:95px;max-width:25%}
+ #livePanel #feed>.event .body{font-size:13px}
+}
+
 </style></head><body><main class="wrap">
 <div class="top"><span>SC RIESSERSEE · U20</span><span class="live">LIVETICKER</span></div>
 <section class="card"><div class="teams"><div class="team"><img id="hl" class="logo" src="https://placehold.co/120x120/ffffff/17243a?text=SCR"><div id="hn">SC Riessersee</div></div><div id="score" class="score">0 : 0</div><div class="team"><img id="al" class="logo" src="https://placehold.co/120x120/ffffff/17243a?text=GAST"><div id="an">Gastteam</div></div></div><div class="clock"><strong id="clock">00:00</strong><span id="period" class="muted">1. Drittel · Spielzeit</span><strong id="gameStatusText" style="display:none;font-size:14px;letter-spacing:1px;margin-top:5px">SPIEL BEENDET</strong></div><div id="shootoutBoard" class="shootout-board" style="display:none"><b>PENALTYSCHIESSEN</b><div><span id="shootoutHomeName">SCR</span> <strong id="shootoutScore">0 : 0</strong> <span id="shootoutAwayName">GAST</span></div></div></section>
@@ -441,7 +507,7 @@ const entriesHtml=entries.map(([key,e])=>{
   const assists=Array.isArray(e.assists)?e.assists:(((e.body||"").match(/Assist:\\s*([^\\n]+)/i)||[])[1]||"").split(",").map(x=>x.trim()).filter(Boolean);
   const playerImage=player&&player.image?player.image:silhouette;
   const goalHome=e.goalHomeScore??(state.homeScore||0);const goalAway=e.goalAwayScore??(state.awayScore||0);
-  return '<article class="goal-card '+(team||"away")+'"><div class="goal-copy"><div class="goal-meta">'+safe(e.periodLabel)+' · '+safe(e.time)+' · ('+safe(e.goalType||"EQ")+') <img src="'+safe(logo||teamLogoFor("away"))+'" alt=""></div><div class="goal-scorer">'+safe(scorer)+'</div><div class="goal-word">'+(team==="away"?"TOR!":"TOOOR!")+'</div><div class="goal-score">'+goalHome+' : '+goalAway+'</div><div class="goal-assists">Assist'+(assists.length>1?"s":"")+': '+safe(assists.join(" | ")||"Keine")+'</div><div class="event-actions">'+adminButtons+'</div></div><img class="goal-player" src="'+safe(playerImage)+'" alt=""></article>';
+  return '<article data-ticker-time="'+tickerTime+'" class="goal-card '+(team||"away")+'"><div class="goal-copy"><div class="goal-meta">'+safe(e.periodLabel)+' · '+safe(e.time)+' · ('+safe(e.goalType||"EQ")+') <img src="'+safe(logo||teamLogoFor("away"))+'" alt=""></div><div class="goal-scorer">'+safe(scorer)+'</div><div class="goal-word">'+(team==="away"?"TOR!":"TOOOR!")+'</div><div class="goal-score">'+goalHome+' : '+goalAway+'</div><div class="goal-assists">Assist'+(assists.length>1?"s":"")+': '+safe(assists.join(" | ")||"Keine")+'</div><div class="event-actions">'+adminButtons+'</div></div><img class="goal-player" src="'+safe(playerImage)+'" alt=""></article>';
  }
  return '<article data-ticker-time="'+tickerTime+'" class="event '+(team||"neutral")+'" style="--event-color:'+eventColor(team)+'"><div class="eventtop"><div class="event-teamline">'+(logo?'<img class="event-logo" src="'+safe(logo)+'" alt="">':"")+'<b>'+safe(e.title)+'</b></div><div class="event-actions"><span class="eventtime">'+safe(e.periodLabel)+' · '+safe(e.time)+'</span>'+adminButtons+'</div></div><div class="body">'+safe(e.body)+'</div></article>';
 }).join("");

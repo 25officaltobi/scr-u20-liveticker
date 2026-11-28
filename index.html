@@ -268,6 +268,24 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(105,181,255,.45);
 #livePanel #feed>.timeline-card.neutral:after{left:50%;right:auto;transform:translateX(-50%);top:-7px}
 #livePanel #feed>.timeline-card.neutral.event{margin-top:12px}
 @media(max-width:600px){#livePanel #feed>.timeline-card.neutral{width:100%;max-width:100%}#livePanel #feed>.timeline-card.neutral:after{top:-8px}}
+
+/* Einheitlicher, mittiger Liveticker ohne berechnete Minuten-Badges */
+#livePanel #feed{position:relative;display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 0}
+#livePanel #feed:before{content:none}
+#livePanel #feed>.event,#livePanel #feed>.goal-card,#livePanel #feed>.penalty-card,#livePanel #feed>.timeline-card{position:relative;left:auto;right:auto;align-self:stretch;width:100%;max-width:100%;min-width:0;margin:0;padding:18px 16px;box-sizing:border-box;border-radius:0;border:0;border-bottom:1px solid rgba(160,190,220,.2);background:transparent;box-shadow:none;text-align:center}
+#livePanel #feed>.event:first-of-type,#livePanel #feed>.goal-card:first-of-type,#livePanel #feed>.penalty-card:first-of-type{border-top:1px solid rgba(160,190,220,.2)}
+#livePanel #feed>.event:before,#livePanel #feed>.goal-card:before,#livePanel #feed>.penalty-card:before,#livePanel #feed>.timeline-card:after{content:none!important;display:none!important}
+#livePanel #feed .eventtop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+#livePanel #feed .event-teamline{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+#livePanel #feed .event .body{margin:8px 0 0;text-align:center}
+#livePanel #feed .event-actions{justify-content:center}
+#livePanel #feed>.goal-card .goal-copy,#livePanel #feed>.penalty-card .penalty-copy{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#livePanel #feed>.goal-card .goal-assists{max-width:100%;text-align:center}
+#livePanel #feed>.goal-card .goal-player,#livePanel #feed>.penalty-card .penalty-player-image{position:relative;display:block;margin:10px auto 0;right:auto;left:auto;max-width:110px;max-height:120px;object-fit:contain}
+#livePanel #feed>.goal-card.home,#livePanel #feed>.penalty-card.home{background:linear-gradient(180deg,rgba(105,181,255,.16),rgba(12,25,42,.96))}
+#livePanel #feed>.goal-card.away,#livePanel #feed>.penalty-card.away{background:linear-gradient(180deg,rgba(227,76,91,.16),rgba(12,25,42,.96))}
+@media(max-width:600px){#livePanel #feed>.event,#livePanel #feed>.goal-card,#livePanel #feed>.penalty-card,#livePanel #feed>.timeline-card{width:100%;max-width:100%;padding:15px 10px}#livePanel #feed .event .body{margin:8px 0 0;font-size:13px}}
+
 </style></head><body><main class="wrap">
 <div class="top"><span>SC RIESSERSEE · U20</span><span class="live">LIVETICKER</span></div>
 <section class="card"><div class="teams"><div class="team"><img id="hl" class="logo" src="https://placehold.co/120x120/ffffff/17243a?text=SCR"><div id="hn">SC Riessersee</div></div><div id="score" class="score">0 : 0</div><div class="team"><img id="al" class="logo" src="https://placehold.co/120x120/ffffff/17243a?text=GAST"><div id="an">Gastteam</div></div></div><div class="clock"><strong id="clock">00:00</strong><span id="period" class="muted">1. Drittel · Spielzeit</span><strong id="gameStatusText" style="display:none;font-size:14px;letter-spacing:1px;margin-top:5px">SPIEL BEENDET</strong></div><div id="shootoutBoard" class="shootout-board" style="display:none"><b>PENALTYSCHIESSEN</b><div><span id="shootoutHomeName">SCR</span> <strong id="shootoutScore">0 : 0</strong> <span id="shootoutAwayName">GAST</span></div></div></section>
@@ -359,8 +377,6 @@ const findPlayer=(team,number,name)=>Object.values((state.lineups&&state.lineups
 const entriesHtml=entries.map(([key,e])=>{
  const team=e.scoreTeam==="home"||e.scoreTeam==="away"?e.scoreTeam:null;
  const logo=team?teamLogoFor(team):"";
- const clockMatch=String(e.time||"").match(/^(\\d{1,2}):(\\d{2})$/);
- const minuteMark=clockMatch?String(Math.ceil((Number(clockMatch[1])*60+Number(clockMatch[2]))/60))+"\\u0027":"–";
  const adminButtons=isAdmin?'<button class="secondary edit-event" data-key="'+safe(key)+'" type="button">Bearbeiten</button><button class="secondary delete-event" data-key="'+safe(key)+'" type="button">Löschen</button>':"";
  if(e.kind==="penaltyShot"){const raw=String(e.playerName||"");const pn=e.playerNumber||((raw.match(/^#?(\d+)/)||[])[1]||"");const name=raw.replace(/^#?\d+\s*/,"")||"Penaltyschütze";const player=team==="home"?findPlayer("home",pn,name):null;const image=player&&player.image?player.image:silhouette;return '<article data-minute="'+minuteMark+'" class="timeline-card goal-card '+(team||"away")+'"><div class="goal-copy"><div class="goal-meta">'+safe(e.periodLabel)+' · '+safe(e.time)+' <img src="'+safe(logo||teamLogoFor("away"))+'" alt=""></div><div class="goal-word">PENALTY!</div><div class="goal-scorer">'+safe((pn?"#"+pn+" ":"")+name)+'</div><div class="event-actions">'+adminButtons+'</div></div><img class="goal-player" src="'+safe(image)+'" alt=""></article>';}
  if(e.kind==="penalty"||String(e.title||"").startsWith("STRAFE")){

@@ -394,6 +394,35 @@ body{background:#f2f5f8!important;color:#10243b!important}
  #livePanel #feed>.event .body{font-size:13px}
 }
 
+
+/* Archiv: kompakte, gut scannbare Spielkarten */
+#statsPanel #archiveList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+#statsPanel #archiveList .archive-game{margin:0;min-width:0;background:#fff;border:1px solid #dce4ed;border-radius:8px;overflow:hidden;color:#10243b;box-shadow:0 3px 12px rgba(7,29,60,.055)}
+#statsPanel #archiveList .archive-game summary{list-style:none;cursor:pointer;padding:15px 16px;display:flex;flex-direction:column;gap:12px}
+#statsPanel #archiveList .archive-game summary::-webkit-details-marker{display:none}
+#statsPanel #archiveList .archive-date{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#66758a;font-size:12px;font-weight:800}
+#statsPanel #archiveList .archive-matchday{background:#edf3f8;color:#52647a;padding:4px 8px;border-radius:3px;font-size:10px;text-transform:uppercase;letter-spacing:.06em}
+#statsPanel #archiveList .archive-matchup{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
+#statsPanel #archiveList .archive-team{display:flex;align-items:center;gap:8px;min-width:0;color:#071d3c;font-size:13px;font-weight:800}
+#statsPanel #archiveList .archive-team.away{flex-direction:row-reverse;text-align:right}
+#statsPanel #archiveList .archive-team img{width:42px;height:42px;object-fit:contain;flex:0 0 42px;filter:none;background:#fff}
+#statsPanel #archiveList .archive-team span{overflow-wrap:anywhere}
+#statsPanel #archiveList .archive-score{font-size:clamp(22px,3vw,30px);font-weight:900;color:#071d3c;white-space:nowrap;font-variant-numeric:tabular-nums}
+#statsPanel #archiveList .archive-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#66758a;font-size:11px;border-top:1px solid #e6ebf1;padding-top:10px}
+#statsPanel #archiveList .archive-chevron{display:inline-block;color:#078fca;font-size:17px;margin-left:5px;transition:transform .18s}
+#statsPanel #archiveList .archive-game[open]{border-color:#08aeeB}
+#statsPanel #archiveList .archive-game[open] .archive-chevron{transform:rotate(180deg)}
+#statsPanel #archiveList .archive-game[open] summary{border-bottom:1px solid #e2e8ef}
+#statsPanel #archiveList .archive-tools{padding:10px 15px 0}
+#statsPanel #archiveList .archive-events{padding:12px 15px 15px;background:#f7f9fb}
+#statsPanel #archiveList .archive-events h3{margin:0 0 10px;color:#071d3c;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+#statsPanel #archiveList .archive-events .event{margin:7px 0;padding:10px 12px;background:#fff;border:1px solid #e2e8ef;border-left:3px solid #08aeeB;border-radius:4px;color:#10243b}
+#statsPanel #archiveList .archive-events .event .body{color:#52647a;font-size:12px;line-height:1.45;margin-top:5px}
+#statsPanel #archiveList .archive-events .eventtime{color:#77869a;font-size:11px}
+#statsPanel #archiveList .archive-empty{grid-column:1/-1;display:flex;flex-direction:column;gap:5px;padding:24px;border:1px dashed #cbd6e2;border-radius:8px;color:#071d3c}
+#statsPanel #archiveList .archive-empty span{color:#66758a;font-size:13px}
+@media(max-width:680px){#statsPanel #archiveList{grid-template-columns:1fr;gap:10px}#statsPanel #archiveList .archive-game summary{padding:13px}#statsPanel #archiveList .archive-team{font-size:12px;gap:5px}#statsPanel #archiveList .archive-team img{width:34px;height:34px;flex-basis:34px}#statsPanel #archiveList .archive-score{font-size:22px}}
+
 </style></head><body><main class="wrap">
 <div class="top"><span>SC RIESSERSEE · U20</span><span class="live">LIVETICKER</span></div>
 <section class="card"><div class="teams"><div class="team"><img id="hl" class="logo" src="https://placehold.co/120x120/ffffff/17243a?text=SCR"><div id="hn">SC Riessersee</div></div><div id="score" class="score">0 : 0</div><div class="team"><img id="al" class="logo" src="https://placehold.co/120x120/ffffff/17243a?text=GAST"><div id="an">Gastteam</div></div></div><div class="clock"><strong id="clock">00:00</strong><span id="period" class="muted">1. Drittel · Spielzeit</span><strong id="gameStatusText" style="display:none;font-size:14px;letter-spacing:1px;margin-top:5px">SPIEL BEENDET</strong></div><div id="shootoutBoard" class="shootout-board" style="display:none"><b>PENALTYSCHIESSEN</b><div><span id="shootoutHomeName">SCR</span> <strong id="shootoutScore">0 : 0</strong> <span id="shootoutAwayName">GAST</span></div></div></section>
@@ -515,7 +544,18 @@ $("feed").innerHTML=entriesHtml||'<p class="muted">Noch keine Ereignisse.</p>';
 const socialPosts=Object.entries(state.socialPosts||{}).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
 $("socialFeed").innerHTML=socialPosts.length?socialPosts.map(([key,p])=>'<article class="social-post">' +(p.image?'<img src="'+safe(p.image)+'" alt="Beitrag SC Riessersee U20" loading="lazy">':"")+'<div class="social-post-content"><div class="social-post-meta"><strong>SC RIESSERSEE U20</strong><span>'+(p.createdAt?new Date(p.createdAt).toLocaleString("de-DE",{dateStyle:"medium",timeStyle:"short"}):"")+'</span></div>'+(p.caption?'<div class="social-post-caption">'+safe(p.caption)+'</div>':"")+(isAdmin?'<div class="social-post-admin"><button type="button" class="secondary delete-social-post" data-key="'+safe(key)+'">Beitrag löschen</button></div>':"")+"</div></article>").join(""):'<div class="social-empty">Noch keine Beiträge veröffentlicht.</div>';
 const archives=Object.entries(state.archive||{}).sort((a,b)=>{const dateValue=m=>m.playedAt?new Date(m.playedAt+"T12:00:00").getTime():(m.archivedAt||0);return dateValue(b[1])-dateValue(a[1]);});
- $("archiveList").innerHTML=archives.length?archives.map(([key,m])=>{const ev=Object.values(m.events||{}).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));const date=m.playedAt?new Date(m.playedAt+"T12:00:00").toLocaleDateString("de-DE"):(m.archivedAt?new Date(m.archivedAt).toLocaleDateString("de-DE"):"Datum unbekannt");const homeLogo=m.homeLogo?'<img src="'+safe(m.homeLogo)+'" alt="" onerror="this.style.display=\'none\'">':"";const awayLogo=m.awayLogo?'<img src="'+safe(m.awayLogo)+'" alt="" onerror="this.style.display=\'none\'">':"";return '<details class="archive-game"><summary><div class="archive-matchup"><div class="archive-team home">'+homeLogo+'<span>'+safe(m.homeName||"Heimteam")+'</span></div><span class="archive-score">'+safe(m.homeScore??0)+' : '+safe(m.awayScore??0)+'</span><div class="archive-team away">'+awayLogo+'<span>'+safe(m.awayName||"Gastteam")+'</span></div></div><div class="archive-meta"><span>'+safe(m.matchday||"Spiel")+' · '+safe(date)+'</span><span>'+ev.length+' Meldungen　⌄</span></div></summary>'+(isAdmin?'<div class="archive-tools"><button class="secondary edit-archive-date" data-key="'+safe(key)+'" type="button">Spieldatum ändern</button></div>':'')+'<div class="archive-events">'+(ev.length?ev.map(e=>'<div class="event"><b>'+safe(e.title||"Meldung")+'</b> <span class="eventtime">'+safe(e.periodLabel||"")+(e.time?' · '+safe(e.time):"")+'</span><div class="body">'+safe(e.body||"")+'</div></div>').join(""):'<p class="muted">Keine Meldungen gespeichert.</p>')+'</div></details>';}).join(""):'<p class="muted">Noch keine archivierten Spiele.</p>';
+ $("archiveList").innerHTML=archives.length?archives.map(([key,m])=>{
+ const ev=Object.values(m.events||{}).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+ const date=m.playedAt?new Date(m.playedAt+"T12:00:00").toLocaleDateString("de-DE"):(m.archivedAt?new Date(m.archivedAt).toLocaleDateString("de-DE"):"Datum unbekannt");
+ const reversed=m.scrSide==="away";
+ const leftName=reversed?(m.awayName||"Gastteam"):(m.homeName||"Heimteam"),rightName=reversed?(m.homeName||"SC Riessersee"):(m.awayName||"Gastteam");
+ const leftLogo=reversed?m.awayLogo:m.homeLogo,rightLogo=reversed?m.homeLogo:m.awayLogo;
+ const leftScore=reversed?(m.awayScore??0):(m.homeScore??0),rightScore=reversed?(m.homeScore??0):(m.awayScore??0);
+ const leftImg=leftLogo?'<img src="'+safe(leftLogo)+'" alt="">':"";
+ const rightImg=rightLogo?'<img src="'+safe(rightLogo)+'" alt="">':"";
+ const goals=ev.filter(e=>e.kind==="goal").length,penalties=ev.filter(e=>e.kind==="penalty").length;
+ return '<details class="archive-game"><summary><div class="archive-date"><span>'+safe(date)+'</span><span class="archive-matchday">'+safe(m.matchday||"Spiel")+'</span></div><div class="archive-matchup"><div class="archive-team home">'+leftImg+'<span>'+safe(leftName)+'</span></div><span class="archive-score">'+safe(leftScore)+' : '+safe(rightScore)+'</span><div class="archive-team away">'+rightImg+'<span>'+safe(rightName)+'</span></div></div><div class="archive-meta"><span>'+goals+' Tore · '+penalties+' Strafen</span><span>'+ev.length+' Ereignisse <b class="archive-chevron">⌄</b></span></div></summary>'+(isAdmin?'<div class="archive-tools"><button class="secondary edit-archive-date" data-key="'+safe(key)+'" type="button">Spieldatum ändern</button></div>':'')+'<div class="archive-events"><h3>Spielverlauf</h3>'+(ev.length?ev.map(e=>'<div class="event"><b>'+safe(e.title||"Meldung")+'</b> <span class="eventtime">'+safe(e.periodLabel||"")+(e.time?' · '+safe(e.time):"")+'</span><div class="body">'+safe(e.body||"")+'</div></div>').join(""):'<p class="muted">Keine Meldungen gespeichert.</p>')+'</div></details>';
+}).join(""):'<div class="archive-empty"><strong>Noch keine Spiele archiviert</strong><span>Abgeschlossene Spiele erscheinen hier automatisch nach dem Archivieren.</span></div>';
 }
 
 

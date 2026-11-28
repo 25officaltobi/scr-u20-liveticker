@@ -285,6 +285,47 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(105,181,255,.45);
 #livePanel #feed>.goal-card.away,#livePanel #feed>.penalty-card.away{background:linear-gradient(180deg,rgba(227,76,91,.16),rgba(12,25,42,.96))}
 @media(max-width:600px){#livePanel #feed>.event,#livePanel #feed>.goal-card,#livePanel #feed>.penalty-card,#livePanel #feed>.timeline-card{width:100%;max-width:100%;padding:15px 10px}#livePanel #feed .event .body{margin:8px 0 0;font-size:13px}}
 
+
+/* Bundesliga-inspirierter Liveticker: Zeitspalte links, Meldung rechts */
+#livePanel #feed{display:flex;flex-direction:column;gap:0;padding:0;align-items:stretch}
+#livePanel #feed:before{content:none}
+#livePanel #feed>.event,#livePanel #feed>.goal-card,#livePanel #feed>.penalty-card{
+ display:grid;grid-template-columns:104px minmax(0,1fr);align-items:start;column-gap:18px;
+ width:100%;max-width:100%;min-width:0;position:relative;box-sizing:border-box;
+ margin:0;padding:22px 8px;border:0;border-bottom:1px solid rgba(160,190,220,.2);
+ border-radius:0;background:transparent;box-shadow:none;text-align:left;
+}
+#livePanel #feed>.event:before,#livePanel #feed>.goal-card:before,#livePanel #feed>.penalty-card:before,
+#livePanel #feed>.event:after,#livePanel #feed>.goal-card:after,#livePanel #feed>.penalty-card:after{display:none!important;content:none!important}
+#livePanel #feed>.event:before,#livePanel #feed>.goal-card:before,#livePanel #feed>.penalty-card:before{display:block!important;content:attr(data-ticker-time)!important;grid-column:1;grid-row:1;position:static;width:auto;height:auto;padding:3px 0 0;border:0;border-radius:0;background:none;box-shadow:none;color:#aebed0;font-size:13px;font-weight:800;line-height:1.4;text-align:left;white-space:normal}
+#livePanel #feed>.event .eventtop{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px}
+#livePanel #feed>.event .event-teamline{display:flex;align-items:center;justify-content:flex-start;gap:9px}
+#livePanel #feed>.event .event-teamline b{font-size:15px}
+#livePanel #feed>.event .event-actions{justify-content:flex-start}
+#livePanel #feed>.event .eventtime{display:none}
+#livePanel #feed>.event .body{margin:7px 0 0;text-align:left;font-size:14px;line-height:1.55}
+#livePanel #feed>.goal-card .goal-copy,#livePanel #feed>.penalty-card .penalty-copy{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;width:100%;text-align:left;padding:0;background:transparent}
+#livePanel #feed>.goal-card .goal-meta,#livePanel #feed>.penalty-card .penalty-meta{font-size:11px;opacity:.8;margin-bottom:8px}
+#livePanel #feed>.goal-card .goal-scorer,#livePanel #livePanel #feed>.goal-card .goal-word{ text-align:left}
+#livePanel #feed>.goal-card .goal-word{font-size:26px;line-height:1.1}
+#livePanel #feed>.goal-card .goal-score{font-size:24px}
+#livePanel #feed>.goal-card .goal-assists{text-align:left;max-width:100%}
+#livePanel #feed>.goal-card .goal-player,#livePanel #feed>.penalty-card .penalty-player-image{position:absolute;right:12px;bottom:10px;left:auto;top:auto;width:76px;max-width:22%;max-height:105px;object-fit:contain;opacity:.9}
+#livePanel #feed>.goal-card.home,#livePanel #feed>.penalty-card.home{background:linear-gradient(90deg,rgba(105,181,255,.09),transparent 72%)}
+#livePanel #feed>.goal-card.away,#livePanel #feed>.penalty-card.away{background:linear-gradient(90deg,rgba(227,76,91,.09),transparent 72%)}
+#livePanel #feed>.goal-card .goal-copy,#livePanel #feed>.penalty-card .penalty-copy{padding-right:82px}
+#livePanel #feed>.goal-card .event-actions,#livePanel #feed>.penalty-card .event-actions{justify-content:flex-start}
+#livePanel #feed>p.muted{width:100%;box-sizing:border-box}
+@media(max-width:600px){
+ #livePanel #feed>.event,#livePanel #feed>.goal-card,#livePanel #feed>.penalty-card{grid-template-columns:64px minmax(0,1fr);column-gap:10px;padding:17px 2px}
+ #livePanel #feed>.event:before,#livePanel #feed>.goal-card:before,#livePanel #feed>.penalty-card:before{font-size:11px}
+ #livePanel #feed>.event .event-teamline b{font-size:13px}
+ #livePanel #feed>.event .body{font-size:12px}
+ #livePanel #feed>.goal-card .goal-word{font-size:22px}
+ #livePanel #feed>.goal-card .goal-player,#livePanel #feed>.penalty-card .penalty-player-image{width:58px;max-width:20%;max-height:82px;right:4px}
+ #livePanel #feed>.goal-card .goal-copy,#livePanel #feed>.penalty-card .penalty-copy{padding-right:60px}
+}
+
 </style></head><body><main class="wrap">
 <div class="top"><span>SC RIESSERSEE · U20</span><span class="live">LIVETICKER</span></div>
 <section class="card"><div class="teams"><div class="team"><img id="hl" class="logo" src="https://placehold.co/120x120/ffffff/17243a?text=SCR"><div id="hn">SC Riessersee</div></div><div id="score" class="score">0 : 0</div><div class="team"><img id="al" class="logo" src="https://placehold.co/120x120/ffffff/17243a?text=GAST"><div id="an">Gastteam</div></div></div><div class="clock"><strong id="clock">00:00</strong><span id="period" class="muted">1. Drittel · Spielzeit</span><strong id="gameStatusText" style="display:none;font-size:14px;letter-spacing:1px;margin-top:5px">SPIEL BEENDET</strong></div><div id="shootoutBoard" class="shootout-board" style="display:none"><b>PENALTYSCHIESSEN</b><div><span id="shootoutHomeName">SCR</span> <strong id="shootoutScore">0 : 0</strong> <span id="shootoutAwayName">GAST</span></div></div></section>
@@ -376,8 +417,9 @@ const findPlayer=(team,number,name)=>Object.values((state.lineups&&state.lineups
 const entriesHtml=entries.map(([key,e])=>{
  const team=e.scoreTeam==="home"||e.scoreTeam==="away"?e.scoreTeam:null;
  const logo=team?teamLogoFor(team):"";
+ const tickerTime=safe((e.periodLabel||"")+(e.time?" · "+e.time:""));
  const adminButtons=isAdmin?'<button class="secondary edit-event" data-key="'+safe(key)+'" type="button">Bearbeiten</button><button class="secondary delete-event" data-key="'+safe(key)+'" type="button">Löschen</button>':"";
- if(e.kind==="penaltyShot"){const raw=String(e.playerName||"");const pn=e.playerNumber||((raw.match(/^#?(\d+)/)||[])[1]||"");const name=raw.replace(/^#?\d+\s*/,"")||"Penaltyschütze";const player=team==="home"?findPlayer("home",pn,name):null;const image=player&&player.image?player.image:silhouette;return '<article class="goal-card '+(team||"away")+'"><div class="goal-copy"><div class="goal-meta">'+safe(e.periodLabel)+' · '+safe(e.time)+' <img src="'+safe(logo||teamLogoFor("away"))+'" alt=""></div><div class="goal-word">PENALTY!</div><div class="goal-scorer">'+safe((pn?"#"+pn+" ":"")+name)+'</div><div class="event-actions">'+adminButtons+'</div></div><img class="goal-player" src="'+safe(image)+'" alt=""></article>';}
+ if(e.kind==="penaltyShot"){const raw=String(e.playerName||"");const pn=e.playerNumber||((raw.match(/^#?(\d+)/)||[])[1]||"");const name=raw.replace(/^#?\d+\s*/,"")||"Penaltyschütze";const player=team==="home"?findPlayer("home",pn,name):null;const image=player&&player.image?player.image:silhouette;return '<article data-ticker-time="'+tickerTime+'" class="goal-card '+(team||"away")+'"><div class="goal-copy"><div class="goal-meta">'+safe(e.periodLabel)+' · '+safe(e.time)+' <img src="'+safe(logo||teamLogoFor("away"))+'" alt=""></div><div class="goal-word">PENALTY!</div><div class="goal-scorer">'+safe((pn?"#"+pn+" ":"")+name)+'</div><div class="event-actions">'+adminButtons+'</div></div><img class="goal-player" src="'+safe(image)+'" alt=""></article>';}
  if(e.kind==="penalty"||String(e.title||"").startsWith("STRAFE")){
   const rawPlayer=e.playerName||e.player||e.body||"";
   const firstLine=String(rawPlayer).split("\n")[0];
@@ -388,7 +430,7 @@ const entriesHtml=entries.map(([key,e])=>{
   const playerImage=penaltyPlayer&&penaltyPlayer.image?penaltyPlayer.image:silhouette;
   const minutes=e.minutes||((String(e.body||"").match(/(\d+)\s*Minuten?/i)||[])[1]||"2");
   const reason=e.reason||((String(e.body||"").match(/wegen\s+([^\n]+)/i)||[])[1]||"");
-  return '<article class="penalty-card '+(team||"away")+'"><div class="penalty-copy"><div class="penalty-meta">'+safe(e.periodLabel)+' · '+safe(e.time)+' <img src="'+safe(logo||teamLogoFor("away"))+'" alt=""></div><div class="penalty-word">STRAFE!</div><div class="penalty-player-name">#'+safe(playerNumber)+' '+safe(playerName)+'</div><div class="penalty-minutes">'+safe(minutes)+' MINUTEN</div><div class="penalty-reason">wegen<br>'+safe(reason.toUpperCase())+'</div><div class="event-actions">'+adminButtons+'</div></div><img class="penalty-player-image" src="'+safe(playerImage)+'" alt=""></article>';
+  return '<article data-ticker-time="'+tickerTime+'" class="penalty-card '+(team||"away")+'"><div class="penalty-copy"><div class="penalty-meta">'+safe(e.periodLabel)+' · '+safe(e.time)+' <img src="'+safe(logo||teamLogoFor("away"))+'" alt=""></div><div class="penalty-word">STRAFE!</div><div class="penalty-player-name">#'+safe(playerNumber)+' '+safe(playerName)+'</div><div class="penalty-minutes">'+safe(minutes)+' MINUTEN</div><div class="penalty-reason">wegen<br>'+safe(reason.toUpperCase())+'</div><div class="event-actions">'+adminButtons+'</div></div><img class="penalty-player-image" src="'+safe(playerImage)+'" alt=""></article>';
  }
  if(e.kind==="goal"){
   const scorer=e.scorerName||((e.body||"").match(/Torschütze:\\s*(?:#?\\d+\\s*)?([^\\n]+)/i)||[])[1]||"Torschütze";
@@ -399,7 +441,7 @@ const entriesHtml=entries.map(([key,e])=>{
   const goalHome=e.goalHomeScore??(state.homeScore||0);const goalAway=e.goalAwayScore??(state.awayScore||0);
   return '<article class="goal-card '+(team||"away")+'"><div class="goal-copy"><div class="goal-meta">'+safe(e.periodLabel)+' · '+safe(e.time)+' · ('+safe(e.goalType||"EQ")+') <img src="'+safe(logo||teamLogoFor("away"))+'" alt=""></div><div class="goal-scorer">'+safe(scorer)+'</div><div class="goal-word">'+(team==="away"?"TOR!":"TOOOR!")+'</div><div class="goal-score">'+goalHome+' : '+goalAway+'</div><div class="goal-assists">Assist'+(assists.length>1?"s":"")+': '+safe(assists.join(" | ")||"Keine")+'</div><div class="event-actions">'+adminButtons+'</div></div><img class="goal-player" src="'+safe(playerImage)+'" alt=""></article>';
  }
- return '<article class="event '+(team||"neutral")+'" style="--event-color:'+eventColor(team)+'"><div class="eventtop"><div class="event-teamline">'+(logo?'<img class="event-logo" src="'+safe(logo)+'" alt="">':"")+'<b>'+safe(e.title)+'</b></div><div class="event-actions"><span class="eventtime">'+safe(e.periodLabel)+' · '+safe(e.time)+'</span>'+adminButtons+'</div></div><div class="body">'+safe(e.body)+'</div></article>';
+ return '<article data-ticker-time="'+tickerTime+'" class="event '+(team||"neutral")+'" style="--event-color:'+eventColor(team)+'"><div class="eventtop"><div class="event-teamline">'+(logo?'<img class="event-logo" src="'+safe(logo)+'" alt="">':"")+'<b>'+safe(e.title)+'</b></div><div class="event-actions"><span class="eventtime">'+safe(e.periodLabel)+' · '+safe(e.time)+'</span>'+adminButtons+'</div></div><div class="body">'+safe(e.body)+'</div></article>';
 }).join("");
 $("feed").innerHTML=entriesHtml||'<p class="muted">Noch keine Ereignisse.</p>';
 const socialPosts=Object.entries(state.socialPosts||{}).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));

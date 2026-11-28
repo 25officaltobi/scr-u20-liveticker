@@ -174,255 +174,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(105,181,255,.45);
 #admin .admin-group-body>.grid{margin-bottom:10px}
 @media(max-width:600px){.wrap{padding:14px 10px 38px}.tabs{border-radius:11px;padding:6px}.tab{padding:11px 9px;font-size:11px}#admin details.admin-group>summary{padding:13px 12px}#admin details.admin-group>.admin-group-body{padding:12px}#admin>.grid{padding:11px}.event{padding:12px}}
 
-
-/* Fan-Liveticker: klarere Meldungskarten und bessere Lesbarkeit */
-#livePanel #feed{position:relative;display:flex;flex-direction:column;gap:12px;padding:4px 0 2px}
-#livePanel #feed:before{content:"";position:absolute;left:15px;top:14px;bottom:14px;width:2px;background:linear-gradient(180deg,rgba(105,181,255,.55),rgba(105,181,255,.06));pointer-events:none}
-#livePanel #feed>.event{position:relative;margin:0 0 0 34px;padding:15px 16px 15px 17px;border:1px solid rgba(180,205,232,.12);border-left:3px solid var(--event-color,#52647d);border-radius:12px;background:linear-gradient(145deg,rgba(22,39,61,.98),rgba(12,25,42,.98));box-shadow:0 5px 16px rgba(0,0,0,.16)}
-#livePanel #feed>.event:before{content:"";position:absolute;left:-27px;top:19px;width:10px;height:10px;border-radius:50%;background:var(--event-color,#52647d);border:3px solid #0c192a;box-shadow:0 0 0 1px var(--event-color,#52647d)}
-#livePanel #feed .eventtop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-#livePanel #feed .event-teamline{gap:10px}
-#livePanel #feed .event-teamline b{font-size:14px;line-height:1.35;font-weight:800;color:#f2f7ff;letter-spacing:.01em}
-#livePanel #feed .event-logo{width:32px;height:32px;border-radius:9px;padding:4px;background:#fff;box-shadow:0 2px 7px #0002}
-#livePanel #feed .eventtime{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(160,190,220,.16);border-radius:7px;background:rgba(4,14,27,.55);padding:5px 8px;color:#b9cde3;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}
-#livePanel #feed .event .body{margin:10px 0 0 42px;color:#d4e0ef;font-size:14px;line-height:1.55;white-space:pre-line}
-#livePanel #feed .event-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-#livePanel #feed .event-actions button{font-size:11px;padding:6px 9px;min-height:30px}
-#livePanel #feed>.goal-card,#livePanel #feed>.penalty-card{margin-left:34px;border:1px solid rgba(255,255,255,.12);border-radius:14px;box-shadow:0 8px 22px rgba(0,0,0,.22)}
-#livePanel #feed>.goal-card:before,#livePanel #feed>.penalty-card:before{content:"";position:absolute;left:-27px;top:21px;width:10px;height:10px;border-radius:50%;background:var(--goal-color,var(--penalty-color));border:3px solid #0c192a;box-shadow:0 0 0 1px rgba(255,255,255,.22)}
-#livePanel #feed>.goal-card .event-actions,#livePanel #feed>.penalty-card .event-actions{margin-top:8px}
-#livePanel #feed>.goal-card .goal-meta,#livePanel #feed>.penalty-card .penalty-meta{font-size:12px;letter-spacing:.025em}
-#livePanel #feed>.goal-card .goal-score{font-variant-numeric:tabular-nums;text-shadow:0 1px 0 rgba(255,255,255,.12)}
-#livePanel #feed>.goal-card .goal-assists{max-width:85%;text-shadow:0 1px 2px rgba(0,0,0,.16)}
-#livePanel #feed>.goal-card .goal-player,#livePanel #feed>.penalty-card .penalty-player-image{pointer-events:none}
-#livePanel #feed>p.muted{margin:0;padding:24px 16px;border:1px dashed rgba(160,190,220,.2);border-radius:12px;background:rgba(10,22,38,.35);text-align:center;color:#a9bdd4}
-@media(max-width:600px){
- #livePanel #feed{gap:10px}
- #livePanel #feed:before{left:10px}
- #livePanel #feed>.event{margin-left:24px;padding:12px 11px 12px 12px}
- #livePanel #feed>.event:before{left:-22px;top:17px}
- #livePanel #feed .eventtop{align-items:flex-start;gap:8px}
- #livePanel #feed .event-teamline{align-items:center}
- #livePanel #feed .event-teamline b{font-size:13px}
- #livePanel #feed .event-logo{width:28px;height:28px}
- #livePanel #feed .eventtime{font-size:10px;padding:4px 6px}
- #livePanel #feed .event .body{margin:9px 0 0;font-size:13px;line-height:1.5}
- #livePanel #feed>.goal-card,#livePanel #feed>.penalty-card{margin-left:24px}
- #livePanel #feed>.goal-card:before,#livePanel #feed>.penalty-card:before{left:-22px;top:18px}
- #livePanel #feed>.goal-card .goal-assists{max-width:100%}
-}
-
-
-/* Zentrale Spielzeit-Timeline: SCR links, Gegner rechts */
-#livePanel #feed{position:relative;display:flex;flex-direction:column;gap:15px;padding:12px 0 8px}
-#livePanel #feed:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;transform:translateX(-50%);border-radius:8px;background:linear-gradient(180deg,#69b5ff 0%,rgba(105,181,255,.32) 50%,#e34c5b 100%);box-shadow:0 0 14px rgba(105,181,255,.12);pointer-events:none}
-#livePanel #feed>.timeline-card{position:relative;width:calc(50% - 39px);max-width:calc(50% - 39px);min-width:0;margin:0;box-sizing:border-box}
-#livePanel #feed>.timeline-card.home{align-self:flex-start;margin-right:auto}
-#livePanel #feed>.timeline-card.away{align-self:flex-end;margin-left:auto}
-#livePanel #feed>.timeline-card.home:after{left:calc(100% + 17px);border-color:#0b1a2c;box-shadow:0 0 0 2px #69b5ff,0 4px 12px #0005}
-#livePanel #feed>.timeline-card.away:after{left:auto;right:calc(100% + 17px);box-shadow:0 0 0 2px #e34c5b,0 4px 12px #0005}
-#livePanel #feed>.timeline-card.event{border:1px solid rgba(180,205,232,.13);border-left:4px solid var(--event-color,#52647d);border-radius:13px;background:linear-gradient(145deg,rgba(22,39,61,.98),rgba(12,25,42,.98));padding:14px 15px;box-shadow:0 7px 20px #0003}
-#livePanel #feed>.timeline-card.event.home{border-left:4px solid #69b5ff}
-#livePanel #feed>.timeline-card.event.away{border-left:4px solid #e34c5b}
-#livePanel #feed>.timeline-card.event .body{margin:9px 0 0;color:#d4e0ef;font-size:13px;line-height:1.5;white-space:pre-line}
-#livePanel #feed>.timeline-card.goal-card,#livePanel #feed>.timeline-card.penalty-card{border:1px solid rgba(255,255,255,.14);border-radius:14px;min-height:210px}
-#livePanel #feed>.timeline-card.goal-card.home,#livePanel #feed>.timeline-card.penalty-card.home{background:#69b5ff}
-#livePanel #feed>.timeline-card.goal-card.away,#livePanel #feed>.timeline-card.penalty-card.away{background:#e34c5b}
-#livePanel #feed>.timeline-card.goal-card:before,#livePanel #feed>.timeline-card.penalty-card:before{display:none}
-#livePanel #feed>.timeline-card.goal-card:after,#livePanel #feed>.timeline-card.penalty-card:after{top:18px}
-#livePanel #feed>.timeline-card .event-actions{position:relative;z-index:4}
-#livePanel #feed>.timeline-card .event-actions button{font-size:11px;padding:5px 8px;min-height:28px}
-#livePanel #feed>p.muted{position:relative;z-index:1;margin:0;padding:24px 16px;text-align:center;border:1px dashed rgba(160,190,220,.2);border-radius:12px;background:#0d1b2c;color:#a9bdd4}
-@media(max-width:600px){
- #livePanel #feed{gap:12px}
- #livePanel #feed:before{width:2px}
- #livePanel #feed>.timeline-card{width:calc(50% - 22px);max-width:calc(50% - 22px)}
- #livePanel #feed>.timeline-card:after{top:13px;width:36px;height:36px;font-size:10px;border-width:2px}
- #livePanel #feed>.timeline-card.home:after{left:calc(100% + 5px)}
- #livePanel #feed>.timeline-card.away:after{right:calc(100% + 5px)}
- #livePanel #feed>.timeline-card.event{padding:10px 9px;border-radius:10px}
- #livePanel #feed>.timeline-card.event .eventtop{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
- #livePanel #feed>.timeline-card.event .event-teamline{gap:6px;align-items:center}
- #livePanel #feed>.timeline-card.event .event-teamline b{font-size:11px;overflow-wrap:anywhere}
- #livePanel #feed>.timeline-card.event .event-logo{width:23px;height:23px}
- #livePanel #feed>.timeline-card.event .eventtime{font-size:9px;padding:3px 5px}
- #livePanel #feed>.timeline-card.event .body{font-size:11px;line-height:1.4;margin-top:7px;overflow-wrap:anywhere}
- #livePanel #feed>.timeline-card.goal-card,#livePanel #feed>.timeline-card.penalty-card{min-height:180px;padding:10px 8px}
- #livePanel #feed>.timeline-card .goal-meta,#livePanel #feed>.timeline-card .penalty-meta{font-size:9px;gap:4px}
- #livePanel #feed>.timeline-card .goal-meta img,#livePanel #feed>.timeline-card .penalty-meta img{width:22px;height:22px}
- #livePanel #feed>.timeline-card .goal-word{font-size:clamp(23px,7vw,34px)}
- #livePanel #feed>.timeline-card .goal-score{font-size:clamp(23px,7vw,34px)}
- #livePanel #feed>.timeline-card .goal-scorer{font-size:12px;overflow-wrap:anywhere}
- #livePanel #feed>.timeline-card .goal-assists{font-size:9px;max-width:100%;overflow-wrap:anywhere}
- #livePanel #feed>.timeline-card .goal-player{width:38%;opacity:.9}
- #livePanel #feed>.timeline-card .penalty-word{font-size:clamp(22px,6vw,32px)}
- #livePanel #feed>.timeline-card .penalty-player-name{font-size:11px;overflow-wrap:anywhere}
- #livePanel #feed>.timeline-card .penalty-minutes{font-size:22px}
- #livePanel #feed>.timeline-card .penalty-reason{font-size:10px}
- #livePanel #feed>.timeline-card .penalty-player-image{width:35%;opacity:.9}
-}
-
-
-#livePanel #feed>.timeline-card.neutral{width:100%;max-width:100%;justify-self:stretch}
-#livePanel #feed>.timeline-card.neutral:after{left:50%;right:auto;transform:translateX(-50%);top:-7px}
-#livePanel #feed>.timeline-card.neutral.event{margin-top:12px}
-@media(max-width:600px){#livePanel #feed>.timeline-card.neutral{width:100%;max-width:100%}#livePanel #feed>.timeline-card.neutral:after{top:-8px}}
-
-/* Einheitlicher, mittiger Liveticker ohne berechnete Minuten-Badges */
-#livePanel #feed{position:relative;display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 0}
-#livePanel #feed:before{content:none}
-#livePanel #feed>.event,#livePanel #feed>.goal-card,#livePanel #feed>.penalty-card,#livePanel #feed>.timeline-card{position:relative;left:auto;right:auto;align-self:stretch;width:100%;max-width:100%;min-width:0;margin:0;padding:18px 16px;box-sizing:border-box;border-radius:0;border:0;border-bottom:1px solid rgba(160,190,220,.2);background:transparent;box-shadow:none;text-align:center}
-#livePanel #feed>.event:first-of-type,#livePanel #feed>.goal-card:first-of-type,#livePanel #feed>.penalty-card:first-of-type{border-top:1px solid rgba(160,190,220,.2)}
-#livePanel #feed>.event:before,#livePanel #feed>.goal-card:before,#livePanel #feed>.penalty-card:before,#livePanel #feed>.timeline-card:after{content:none!important;display:none!important}
-#livePanel #feed .eventtop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
-#livePanel #feed .event-teamline{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
-#livePanel #feed .event .body{margin:8px 0 0;text-align:center}
-#livePanel #feed .event-actions{justify-content:center}
-#livePanel #feed>.goal-card .goal-copy,#livePanel #feed>.penalty-card .penalty-copy{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-#livePanel #feed>.goal-card .goal-assists{max-width:100%;text-align:center}
-#livePanel #feed>.goal-card .goal-player,#livePanel #feed>.penalty-card .penalty-player-image{position:relative;display:block;margin:10px auto 0;right:auto;left:auto;max-width:110px;max-height:120px;object-fit:contain}
-#livePanel #feed>.goal-card.home,#livePanel #feed>.penalty-card.home{background:linear-gradient(180deg,rgba(105,181,255,.16),rgba(12,25,42,.96))}
-#livePanel #feed>.goal-card.away,#livePanel #feed>.penalty-card.away{background:linear-gradient(180deg,rgba(227,76,91,.16),rgba(12,25,42,.96))}
-@media(max-width:600px){#livePanel #feed>.event,#livePanel #feed>.goal-card,#livePanel #feed>.penalty-card,#livePanel #feed>.timeline-card{width:100%;max-width:100%;padding:15px 10px}#livePanel #feed .event .body{margin:8px 0 0;font-size:13px}}
-
-
-/* Bundesliga-inspirierter Liveticker: Zeitspalte links, Meldung rechts */
-#livePanel #feed{display:flex;flex-direction:column;gap:0;padding:0;align-items:stretch}
-#livePanel #feed:before{content:none}
-#livePanel #feed>.event,#livePanel #feed>.goal-card,#livePanel #feed>.penalty-card{
- display:grid;grid-template-columns:104px minmax(0,1fr);align-items:start;column-gap:18px;
- width:100%;max-width:100%;min-width:0;position:relative;box-sizing:border-box;
- margin:0;padding:22px 8px;border:0;border-bottom:1px solid rgba(160,190,220,.2);
- border-radius:0;background:transparent;box-shadow:none;text-align:left;
-}
-#livePanel #feed>.event:before,#livePanel #feed>.goal-card:before,#livePanel #feed>.penalty-card:before,
-#livePanel #feed>.event:after,#livePanel #feed>.goal-card:after,#livePanel #feed>.penalty-card:after{display:none!important;content:none!important}
-#livePanel #feed>.event:before,#livePanel #feed>.goal-card:before,#livePanel #feed>.penalty-card:before{display:block!important;content:attr(data-ticker-time)!important;grid-column:1;grid-row:1;position:static;width:auto;height:auto;padding:3px 0 0;border:0;border-radius:0;background:none;box-shadow:none;color:#aebed0;font-size:13px;font-weight:800;line-height:1.4;text-align:left;white-space:normal}
-#livePanel #feed>.event .eventtop{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px}
-#livePanel #feed>.event .event-teamline{display:flex;align-items:center;justify-content:flex-start;gap:9px}
-#livePanel #feed>.event .event-teamline b{font-size:15px}
-#livePanel #feed>.event .event-actions{justify-content:flex-start}
-#livePanel #feed>.event .eventtime{display:none}
-#livePanel #feed>.event .eventtop,#livePanel #feed>.event .body{grid-column:2}
-#livePanel #feed>.goal-card .goal-meta,#livePanel #feed>.penalty-card .penalty-meta{display:none}
-#livePanel #feed>.event .body{margin:7px 0 0;text-align:left;font-size:14px;line-height:1.55}
-#livePanel #feed>.goal-card .goal-copy,#livePanel #feed>.penalty-card .penalty-copy{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;width:100%;text-align:left;padding:0;background:transparent}
-#livePanel #feed>.goal-card .goal-meta,#livePanel #feed>.penalty-card .penalty-meta{font-size:11px;opacity:.8;margin-bottom:8px}
-#livePanel #feed>.goal-card .goal-scorer,#livePanel #livePanel #feed>.goal-card .goal-word{ text-align:left}
-#livePanel #feed>.goal-card .goal-word{font-size:26px;line-height:1.1}
-#livePanel #feed>.goal-card .goal-score{font-size:24px}
-#livePanel #feed>.goal-card .goal-assists{text-align:left;max-width:100%}
-#livePanel #feed>.goal-card .goal-player,#livePanel #feed>.penalty-card .penalty-player-image{position:absolute;right:12px;bottom:10px;left:auto;top:auto;width:76px;max-width:22%;max-height:105px;object-fit:contain;opacity:.9}
-#livePanel #feed>.goal-card.home,#livePanel #feed>.penalty-card.home{background:linear-gradient(90deg,rgba(105,181,255,.09),transparent 72%)}
-#livePanel #feed>.goal-card.away,#livePanel #feed>.penalty-card.away{background:linear-gradient(90deg,rgba(227,76,91,.09),transparent 72%)}
-#livePanel #feed>.goal-card .goal-copy,#livePanel #feed>.penalty-card .penalty-copy{padding-right:82px}
-#livePanel #feed>.goal-card .event-actions,#livePanel #feed>.penalty-card .event-actions{justify-content:flex-start}
-#livePanel #feed>p.muted{width:100%;box-sizing:border-box}
-@media(max-width:600px){
- #livePanel #feed>.event,#livePanel #feed>.goal-card,#livePanel #feed>.penalty-card{grid-template-columns:64px minmax(0,1fr);column-gap:10px;padding:17px 2px}
- #livePanel #feed>.event:before,#livePanel #feed>.goal-card:before,#livePanel #feed>.penalty-card:before{font-size:11px}
- #livePanel #feed>.event .event-teamline b{font-size:13px}
- #livePanel #feed>.event .body{font-size:12px}
- #livePanel #feed>.goal-card .goal-word{font-size:22px}
- #livePanel #feed>.goal-card .goal-player,#livePanel #feed>.penalty-card .penalty-player-image{width:58px;max-width:20%;max-height:82px;right:4px}
- #livePanel #feed>.goal-card .goal-copy,#livePanel #feed>.penalty-card .penalty-copy{padding-right:60px}
-}
-
-
-/* SCR-Liveticker: Haie-inspirierter Spieltagsaufbau */
-:root{--bg:#f2f5f8;--card:#fff;--line:#dce3eb;--muted:#66758a;--blue:#078fca;--scr-sky:#08aeeB;--scr-navy:#071d3c}
-body{background:#f2f5f8!important;color:#10243b!important}
-.wrap{max-width:980px;padding-top:22px}
-.top{color:#071d3c}
-.live{background:#08aeeB;color:#071d3c;border-radius:2px;font-weight:900}
-.card{background:#fff!important;border:1px solid #dce3eb!important;border-radius:4px!important;box-shadow:0 3px 14px rgba(7,29,60,.06);color:#10243b}
-.card h2,.card h3{color:#071d3c}
-.muted,.hint{color:#66758a!important}
-.teams{padding:10px 0 16px}
-.logo{background:#fff;border:1px solid #e1e7ee;border-radius:3px}
-.score{color:#071d3c}
-.clock{background:#071d3c!important;color:#fff;border-radius:3px}
-.clock .muted{color:#d5e0ed!important}
-.tabs{gap:0;border-bottom:3px solid #08aeeB;background:#fff;margin-top:18px}
-.tabs .tab{border:0!important;border-radius:0!important;background:#fff!important;color:#52647a!important;font-weight:900;letter-spacing:.045em;padding:15px 18px}
-.tabs .tab.active{background:#071d3c!important;color:#fff!important;box-shadow:none!important}
-#livePanel>.card{padding:0!important;overflow:hidden}
-#livePanel>.card>div:first-child{padding:20px 22px 4px}
-#livePanel>.card>h2{font-size:22px}
-#livePanel #feed{padding:0 22px 10px}
-#livePanel #feed>.event,#livePanel #feed>.goal-card,#livePanel #feed>.penalty-card{
- display:grid;grid-template-columns:58px minmax(0,1fr);column-gap:18px;align-items:start;
- width:100%;max-width:100%;min-width:0;margin:0;padding:22px 4px;
- border:0;border-bottom:1px solid #e2e8ef;border-radius:0;background:#fff!important;
- color:#10243b;box-shadow:none;text-align:left;position:relative
-}
-#livePanel #feed>.event:before,#livePanel #feed>.goal-card:before,#livePanel #feed>.penalty-card:before{
- display:block!important;content:attr(data-ticker-time)!important;grid-column:1;grid-row:1;
- position:static;width:auto;height:auto;padding:3px 0 0;border:0;border-radius:0;background:none;
- color:#6b7b90;font-size:13px;font-weight:900;line-height:1.35;text-align:left;white-space:normal
-}
-#livePanel #feed>.event:after,#livePanel #feed>.goal-card:after,#livePanel #feed>.penalty-card:after{display:none!important}
-#livePanel #feed>.event .eventtop,#livePanel #feed>.event .body{grid-column:2}
-#livePanel #feed>.event .eventtop{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-#livePanel #feed>.event .event-teamline{justify-content:flex-start}
-#livePanel #feed>.event .event-teamline b{color:#071d3c;font-size:16px}
-#livePanel #feed>.event .body{margin:8px 0 0;color:#35465c;font-size:15px;line-height:1.55}
-#livePanel #feed>.event.home{border-left:3px solid #08aeeB}
-#livePanel #feed>.event.away{border-left:3px solid #d83a4b}
-#livePanel #feed>.goal-card,#livePanel #feed>.penalty-card{grid-template-columns:58px minmax(0,1fr);min-height:145px;padding:20px 4px}
-#livePanel #feed>.goal-card .goal-copy,#livePanel #feed>.penalty-card .penalty-copy{grid-column:2;grid-row:1;display:flex;align-items:flex-start;text-align:left;padding:0 105px 0 0;width:100%;background:transparent}
-#livePanel #feed>.goal-card .goal-meta,#livePanel #feed>.penalty-card .penalty-meta{display:none}
-#livePanel #feed>.goal-card .goal-word{font-size:clamp(25px,4vw,36px);color:#08aeeB;line-height:1.05}
-#livePanel #feed>.goal-card.away .goal-word{color:#d83a4b}
-#livePanel #feed>.goal-card .goal-scorer,#livePanel #feed>.penalty-card .penalty-player-name{color:#071d3c;font-size:19px;margin:0 0 5px}
-#livePanel #feed>.goal-card .goal-score{font-size:25px;color:#071d3c}
-#livePanel #feed>.goal-card .goal-assists{color:#52647a;text-align:left;margin-top:6px}
-#livePanel #feed>.penalty-card .penalty-word{font-size:28px;color:#d83a4b}
-#livePanel #feed>.penalty-card .penalty-minutes{font-size:24px;color:#071d3c}
-#livePanel #feed>.penalty-card .penalty-reason{font-size:14px;color:#52647a}
-#livePanel #feed>.goal-card .goal-player,#livePanel #feed>.penalty-card .penalty-player-image{right:4px;bottom:8px;top:auto;left:auto;width:94px;max-width:25%;height:125px;max-height:100%;object-fit:contain;opacity:1}
-#livePanel #feed>.goal-card .event-actions,#livePanel #feed>.penalty-card .event-actions{justify-content:flex-start}
-#livePanel #feed>p.muted{padding:24px 4px;color:#66758a}
-@media(max-width:600px){
- .wrap{padding:12px 9px 28px}
- .tabs .tab{padding:12px 9px;font-size:11px}
- #livePanel>.card>div:first-child{padding:16px 14px 4px}
- #livePanel #feed{padding:0 14px 8px}
- #livePanel #feed>.event,#livePanel #feed>.goal-card,#livePanel #feed>.penalty-card{grid-template-columns:43px minmax(0,1fr);column-gap:10px;padding:17px 2px}
- #livePanel #feed>.goal-card .goal-copy,#livePanel #feed>.penalty-card .penalty-copy{padding-right:72px}
- #livePanel #feed>.goal-card .goal-player,#livePanel #feed>.penalty-card .penalty-player-image{width:66px;height:95px;max-width:25%}
- #livePanel #feed>.event .body{font-size:13px}
-}
-
-
-/* Archiv: kompakte, gut scannbare Spielkarten */
-#statsPanel #archiveList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
-#statsPanel #archiveList .archive-game{margin:0;min-width:0;background:#fff;border:1px solid #dce4ed;border-radius:8px;overflow:hidden;color:#10243b;box-shadow:0 3px 12px rgba(7,29,60,.055)}
-#statsPanel #archiveList .archive-game summary{list-style:none;cursor:pointer;padding:15px 16px;display:flex;flex-direction:column;gap:12px}
-#statsPanel #archiveList .archive-game summary::-webkit-details-marker{display:none}
-#statsPanel #archiveList .archive-date{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#66758a;font-size:12px;font-weight:800}
-#statsPanel #archiveList .archive-matchday{background:#edf3f8;color:#52647a;padding:4px 8px;border-radius:3px;font-size:10px;text-transform:uppercase;letter-spacing:.06em}
-#statsPanel #archiveList .archive-matchup{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
-#statsPanel #archiveList .archive-team{display:flex;align-items:center;gap:8px;min-width:0;color:#071d3c;font-size:13px;font-weight:800}
-#statsPanel #archiveList .archive-team.away{flex-direction:row-reverse;text-align:right}
-#statsPanel #archiveList .archive-team img{width:42px;height:42px;object-fit:contain;flex:0 0 42px;filter:none;background:#fff}
-#statsPanel #archiveList .archive-team span{overflow-wrap:anywhere}
-#statsPanel #archiveList .archive-score{font-size:clamp(22px,3vw,30px);font-weight:900;color:#071d3c;white-space:nowrap;font-variant-numeric:tabular-nums}
-#statsPanel #archiveList .archive-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#66758a;font-size:11px;border-top:1px solid #e6ebf1;padding-top:10px}
-#statsPanel #archiveList .archive-chevron{display:inline-block;color:#078fca;font-size:17px;margin-left:5px;transition:transform .18s}
-#statsPanel #archiveList .archive-game[open]{border-color:#08aeeB}
-#statsPanel #archiveList .archive-game[open] .archive-chevron{transform:rotate(180deg)}
-#statsPanel #archiveList .archive-game[open] summary{border-bottom:1px solid #e2e8ef}
-#statsPanel #archiveList .archive-tools{padding:10px 15px 0}
-#statsPanel #archiveList .archive-events{padding:12px 15px 15px;background:#f7f9fb}
-#statsPanel #archiveList .archive-events h3{margin:0 0 10px;color:#071d3c;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
-#statsPanel #archiveList .archive-events .event{margin:7px 0;padding:10px 12px;background:#fff;border:1px solid #e2e8ef;border-left:3px solid #08aeeB;border-radius:4px;color:#10243b}
-#statsPanel #archiveList .archive-events .event .body{color:#52647a;font-size:12px;line-height:1.45;margin-top:5px}
-#statsPanel #archiveList .archive-events .eventtime{color:#77869a;font-size:11px}
-#statsPanel #archiveList .archive-empty{grid-column:1/-1;display:flex;flex-direction:column;gap:5px;padding:24px;border:1px dashed #cbd6e2;border-radius:8px;color:#071d3c}
-#statsPanel #archiveList .archive-empty span{color:#66758a;font-size:13px}
-@media(max-width:680px){#statsPanel #archiveList{grid-template-columns:1fr;gap:10px}#statsPanel #archiveList .archive-game summary{padding:13px}#statsPanel #archiveList .archive-team{font-size:12px;gap:5px}#statsPanel #archiveList .archive-team img{width:34px;height:34px;flex-basis:34px}#statsPanel #archiveList .archive-score{font-size:22px}}
-
 </style></head><body><main class="wrap">
 <div class="top"><span>SC RIESSERSEE · U20</span><span class="live">LIVETICKER</span></div>
 <section class="card"><div class="teams"><div class="team"><img id="hl" class="logo" src="https://placehold.co/120x120/ffffff/17243a?text=SCR"><div id="hn">SC Riessersee</div></div><div id="score" class="score">0 : 0</div><div class="team"><img id="al" class="logo" src="https://placehold.co/120x120/ffffff/17243a?text=GAST"><div id="an">Gastteam</div></div></div><div class="clock"><strong id="clock">00:00</strong><span id="period" class="muted">1. Drittel · Spielzeit</span><strong id="gameStatusText" style="display:none;font-size:14px;letter-spacing:1px;margin-top:5px">SPIEL BEENDET</strong></div><div id="shootoutBoard" class="shootout-board" style="display:none"><b>PENALTYSCHIESSEN</b><div><span id="shootoutHomeName">SCR</span> <strong id="shootoutScore">0 : 0</strong> <span id="shootoutAwayName">GAST</span></div></div></section>
@@ -450,40 +201,14 @@ const SCR_LICENSED_PLAYERS=[["ALBERT","Arel",7,"F",0,0,"L"],["BENDL","Leander",4
 const EHC80_NUERNBERG_PLAYERS=[["ADAM","Michael",28,"D",78,176,"L"],["DÜNKEL","Leon",15,"D",0,0,"R"],["ENGEL","Sebastian",36,"G",52,170,"L"],["GADEN","Lano",21,"D",72,178,"L"],["GRINSTADT","Alexander",8,"F",67,170,"L"],["KAPUSI","Mate",11,"F",74,183,"L"],["KLEIN","Julien",10,"F",69,176,"L"],["KLEIN","Leon",17,"F",64,182,"L"],["KLEUKER","Chilian",3,"D",0,0,"L"],["KLIMMT","Jamie",14,"F",69,175,"L"],["KNORR","Ewald",20,"D",74,178,"R"],["KÖCK","Tobias",37,"D",0,0,"R"],["KOSA","Bence",34,"F",0,0,"L"],["KRAUTLOHER","Jonas",30,"G",0,0,"L"],["LINKE","Clemens",1,"G",0,0,"L"],["MAUL","Patrick",13,"F",0,0,"L"],["MILLER","Jaroslav",25,"D",70,177,"L"],["MILLER","Patrick",9,"F",75,177,"R"],["QUINDT","Robert",33,"F",0,0,"L"],["RESTER","Jack",4,"D",0,0,"L"],["ROSSEL","Kai",27,"D",0,0,"L"],["SALITERNIG","Florian",23,"F",73,176,"L"],["SCHMIDT","Julian",19,"F",79,172,"L"],["SCHULZE","Clemens",29,"G",71,182,"L"],["SÖHNLEIN","Raffael",18,"F",72,174,"L"],["TREMMEL","Luis",22,"F",76,188,"L"],["UNHOLZER","Jakob",6,"D",73,181,"L"],["VARGA","Matyas",16,"F",75,174,"L"],["WEINER","Max",35,"D",0,0,"R"],["WENZEL","Lucas",7,"D",69,180,"L"],["ZELENKO","Andrej",24,"D",75,175,"L"]].map(([surname,first,number,pos,weight,height,hand])=>({surname,first,number,pos,weight,height,hand,name:first+" "+surname}));
 const $=id=>document.getElementById(id);let db,auth,state={},activeLine=1;const periodName=p=>p==="OT"?"Verlängerung":p==="SO"?"Penaltyschießen":p+". Drittel";
 const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function ejectedPlayerKeys(team){
- const penalties={};
- for(const ev of Object.values(state.events||{})){
-  if(ev.kind!=="penalty"||ev.scoreTeam!==team)continue;
-  const number=String(ev.playerNumber||"").trim();
-  const raw=String(ev.playerName||ev.player||"").trim();
-  const parsed=raw.match(/^#?(\\d+)\\s+(.+)$/);
-  const key=number?"#"+number:(parsed?("#"+parsed[1]):raw.toLocaleLowerCase("de-DE"));
-  if(!key)continue;
-  const minutes=Number(ev.minutes||((String(ev.body||"").match(/(\\d+)\\s*Minuten?/i)||[])[1]||0));
-  const entry=penalties[key]||(penalties[key]={hasFive:false,hasTwenty:false});
-  if(minutes===5)entry.hasFive=true;
-  if(minutes===20)entry.hasTwenty=true;
- }
- return new Set(Object.entries(penalties).filter(([,v])=>v.hasFive&&v.hasTwenty).map(([k])=>k));
-}
-function playerOption(p,ejected){
- const key="#"+String(p.number||"");
- const out=ejected.has(key);
- const label="#"+safe(p.number)+" "+safe(p.name)+(out?" · SPIELDAUER":"");
- return '<option value="'+key+' '+safe(p.name)+'"'+(out?" disabled":"")+'>'+(out?label.replace(/[\\s\\S]/g,ch=>ch+"̶"):label)+'</option>';
-}
 function refreshEventPlayerSelects(){
  const homePlayers=Object.values((state.lineups&&state.lineups.home&&state.lineups.home.players)||{});
  const awayPlayers=Object.values((state.lineups&&state.lineups.away&&state.lineups.away.players)||{});
- const fill=(el,players,team,placeholder)=>{if(!el)return;const old=el.value,ejected=ejectedPlayerKeys(team);el.innerHTML='<option value="">'+placeholder+'</option>'+players.map(p=>playerOption(p,ejected)).join("");if([...el.options].some(o=>o.value===old&&!o.disabled))el.value=old;};
- const team=$("gt").value,options=team==="home"?homePlayers:awayPlayers;
- fill($("scorer"),options,team,"Spieler auswählen");
- fill($("assist1"),options,team,"Kein Assist");
- fill($("assist2"),options,team,"Kein Assist");
- const psTeam=$("psTeam")?.value||"home";
- fill($("psPlayer"),psTeam==="home"?homePlayers:awayPlayers,psTeam,"Spieler auswählen");
- const penaltyTeam=$("pt").value;
- fill($("player"),penaltyTeam==="home"?homePlayers:awayPlayers,penaltyTeam,"Spieler auswählen");
+ const team=$("gt").value;
+ const options=team==="home"?homePlayers:awayPlayers;
+ for(const id of ["scorer","assist1","assist2"]){const el=$(id);if(!el)continue;const first=id==="scorer"?"Spieler auswählen":"Kein Assist";el.innerHTML='<option value="">'+first+'</option>'+options.map(p=>'<option value="#'+safe(p.number)+' '+safe(p.name)+'">#'+safe(p.number)+' '+safe(p.name)+'</option>').join("");}
+ const psTeam=$("psTeam")?.value||"home";const psRoster=psTeam==="home"?homePlayers:awayPlayers;const psPlayer=$("psPlayer");if(psPlayer){const old=psPlayer.value;psPlayer.innerHTML='<option value="">Spieler auswählen</option>'+psRoster.map(p=>'<option value="#'+safe(p.number)+' '+safe(p.name)+'">#'+safe(p.number)+' '+safe(p.name)+'</option>').join("");if([...psPlayer.options].some(o=>o.value===old))psPlayer.value=old;}const penaltyTeam=$("pt").value;const pen=penaltyTeam==="home"?homePlayers:awayPlayers;
+ const player=$("player");if(player)player.innerHTML='<option value="">Spieler auswählen</option>'+pen.map(p=>'<option value="#'+safe(p.number)+' '+safe(p.name)+'">#'+safe(p.number)+' '+safe(p.name)+'</option>').join("");
 }
 function render(d){
 state=d||{};
@@ -514,9 +239,8 @@ const findPlayer=(team,number,name)=>Object.values((state.lineups&&state.lineups
 const entriesHtml=entries.map(([key,e])=>{
  const team=e.scoreTeam==="home"||e.scoreTeam==="away"?e.scoreTeam:null;
  const logo=team?teamLogoFor(team):"";
- const tickerTime=safe((e.periodLabel||"")+(e.time?" · "+e.time:""));
  const adminButtons=isAdmin?'<button class="secondary edit-event" data-key="'+safe(key)+'" type="button">Bearbeiten</button><button class="secondary delete-event" data-key="'+safe(key)+'" type="button">Löschen</button>':"";
- if(e.kind==="penaltyShot"){const raw=String(e.playerName||"");const pn=e.playerNumber||((raw.match(/^#?(\d+)/)||[])[1]||"");const name=raw.replace(/^#?\d+\s*/,"")||"Penaltyschütze";const player=team==="home"?findPlayer("home",pn,name):null;const image=player&&player.image?player.image:silhouette;return '<article data-ticker-time="'+tickerTime+'" class="goal-card '+(team||"away")+'"><div class="goal-copy"><div class="goal-meta">'+safe(e.periodLabel)+' · '+safe(e.time)+' <img src="'+safe(logo||teamLogoFor("away"))+'" alt=""></div><div class="goal-word">PENALTY!</div><div class="goal-scorer">'+safe((pn?"#"+pn+" ":"")+name)+'</div><div class="event-actions">'+adminButtons+'</div></div><img class="goal-player" src="'+safe(image)+'" alt=""></article>';}
+ if(e.kind==="penaltyShot"){const raw=String(e.playerName||"");const pn=e.playerNumber||((raw.match(/^#?(\d+)/)||[])[1]||"");const name=raw.replace(/^#?\d+\s*/,"")||"Penaltyschütze";const player=team==="home"?findPlayer("home",pn,name):null;const image=player&&player.image?player.image:silhouette;return '<article class="goal-card '+(team||"away")+'"><div class="goal-copy"><div class="goal-meta">'+safe(e.periodLabel)+' · '+safe(e.time)+' <img src="'+safe(logo||teamLogoFor("away"))+'" alt=""></div><div class="goal-word">PENALTY!</div><div class="goal-scorer">'+safe((pn?"#"+pn+" ":"")+name)+'</div><div class="event-actions">'+adminButtons+'</div></div><img class="goal-player" src="'+safe(image)+'" alt=""></article>';}
  if(e.kind==="penalty"||String(e.title||"").startsWith("STRAFE")){
   const rawPlayer=e.playerName||e.player||e.body||"";
   const firstLine=String(rawPlayer).split("\n")[0];
@@ -527,7 +251,7 @@ const entriesHtml=entries.map(([key,e])=>{
   const playerImage=penaltyPlayer&&penaltyPlayer.image?penaltyPlayer.image:silhouette;
   const minutes=e.minutes||((String(e.body||"").match(/(\d+)\s*Minuten?/i)||[])[1]||"2");
   const reason=e.reason||((String(e.body||"").match(/wegen\s+([^\n]+)/i)||[])[1]||"");
-  return '<article data-ticker-time="'+tickerTime+'" class="penalty-card '+(team||"away")+'"><div class="penalty-copy"><div class="penalty-meta">'+safe(e.periodLabel)+' · '+safe(e.time)+' <img src="'+safe(logo||teamLogoFor("away"))+'" alt=""></div><div class="penalty-word">STRAFE!</div><div class="penalty-player-name">#'+safe(playerNumber)+' '+safe(playerName)+'</div><div class="penalty-minutes">'+safe(minutes)+' MINUTEN</div><div class="penalty-reason">wegen<br>'+safe(reason.toUpperCase())+'</div><div class="event-actions">'+adminButtons+'</div></div><img class="penalty-player-image" src="'+safe(playerImage)+'" alt=""></article>';
+  return '<article class="penalty-card '+(team||"away")+'"><div class="penalty-copy"><div class="penalty-meta">'+safe(e.periodLabel)+' · '+safe(e.time)+' <img src="'+safe(logo||teamLogoFor("away"))+'" alt=""></div><div class="penalty-word">STRAFE!</div><div class="penalty-player-name">#'+safe(playerNumber)+' '+safe(playerName)+'</div><div class="penalty-minutes">'+safe(minutes)+' MINUTEN</div><div class="penalty-reason">wegen<br>'+safe(reason.toUpperCase())+'</div><div class="event-actions">'+adminButtons+'</div></div><img class="penalty-player-image" src="'+safe(playerImage)+'" alt=""></article>';
  }
  if(e.kind==="goal"){
   const scorer=e.scorerName||((e.body||"").match(/Torschütze:\\s*(?:#?\\d+\\s*)?([^\\n]+)/i)||[])[1]||"Torschütze";
@@ -536,26 +260,15 @@ const entriesHtml=entries.map(([key,e])=>{
   const assists=Array.isArray(e.assists)?e.assists:(((e.body||"").match(/Assist:\\s*([^\\n]+)/i)||[])[1]||"").split(",").map(x=>x.trim()).filter(Boolean);
   const playerImage=player&&player.image?player.image:silhouette;
   const goalHome=e.goalHomeScore??(state.homeScore||0);const goalAway=e.goalAwayScore??(state.awayScore||0);
-  return '<article data-ticker-time="'+tickerTime+'" class="goal-card '+(team||"away")+'"><div class="goal-copy"><div class="goal-meta">'+safe(e.periodLabel)+' · '+safe(e.time)+' · ('+safe(e.goalType||"EQ")+') <img src="'+safe(logo||teamLogoFor("away"))+'" alt=""></div><div class="goal-scorer">'+safe(scorer)+'</div><div class="goal-word">'+(team==="away"?"TOR!":"TOOOR!")+'</div><div class="goal-score">'+goalHome+' : '+goalAway+'</div><div class="goal-assists">Assist'+(assists.length>1?"s":"")+': '+safe(assists.join(" | ")||"Keine")+'</div><div class="event-actions">'+adminButtons+'</div></div><img class="goal-player" src="'+safe(playerImage)+'" alt=""></article>';
+  return '<article class="goal-card '+(team||"away")+'"><div class="goal-copy"><div class="goal-meta">'+safe(e.periodLabel)+' · '+safe(e.time)+' · ('+safe(e.goalType||"EQ")+') <img src="'+safe(logo||teamLogoFor("away"))+'" alt=""></div><div class="goal-scorer">'+safe(scorer)+'</div><div class="goal-word">'+(team==="away"?"TOR!":"TOOOR!")+'</div><div class="goal-score">'+goalHome+' : '+goalAway+'</div><div class="goal-assists">Assist'+(assists.length>1?"s":"")+': '+safe(assists.join(" | ")||"Keine")+'</div><div class="event-actions">'+adminButtons+'</div></div><img class="goal-player" src="'+safe(playerImage)+'" alt=""></article>';
  }
- return '<article data-ticker-time="'+tickerTime+'" class="event '+(team||"neutral")+'" style="--event-color:'+eventColor(team)+'"><div class="eventtop"><div class="event-teamline">'+(logo?'<img class="event-logo" src="'+safe(logo)+'" alt="">':"")+'<b>'+safe(e.title)+'</b></div><div class="event-actions"><span class="eventtime">'+safe(e.periodLabel)+' · '+safe(e.time)+'</span>'+adminButtons+'</div></div><div class="body">'+safe(e.body)+'</div></article>';
+ return '<article class="event" style="--event-color:'+eventColor(team)+'"><div class="eventtop"><div class="event-teamline">'+(logo?'<img class="event-logo" src="'+safe(logo)+'" alt="">':"")+'<b>'+safe(e.title)+'</b></div><div class="event-actions"><span class="eventtime">'+safe(e.periodLabel)+' · '+safe(e.time)+'</span>'+adminButtons+'</div></div><div class="body">'+safe(e.body)+'</div></article>';
 }).join("");
 $("feed").innerHTML=entriesHtml||'<p class="muted">Noch keine Ereignisse.</p>';
 const socialPosts=Object.entries(state.socialPosts||{}).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
 $("socialFeed").innerHTML=socialPosts.length?socialPosts.map(([key,p])=>'<article class="social-post">' +(p.image?'<img src="'+safe(p.image)+'" alt="Beitrag SC Riessersee U20" loading="lazy">':"")+'<div class="social-post-content"><div class="social-post-meta"><strong>SC RIESSERSEE U20</strong><span>'+(p.createdAt?new Date(p.createdAt).toLocaleString("de-DE",{dateStyle:"medium",timeStyle:"short"}):"")+'</span></div>'+(p.caption?'<div class="social-post-caption">'+safe(p.caption)+'</div>':"")+(isAdmin?'<div class="social-post-admin"><button type="button" class="secondary delete-social-post" data-key="'+safe(key)+'">Beitrag löschen</button></div>':"")+"</div></article>").join(""):'<div class="social-empty">Noch keine Beiträge veröffentlicht.</div>';
 const archives=Object.entries(state.archive||{}).sort((a,b)=>{const dateValue=m=>m.playedAt?new Date(m.playedAt+"T12:00:00").getTime():(m.archivedAt||0);return dateValue(b[1])-dateValue(a[1]);});
- $("archiveList").innerHTML=archives.length?archives.map(([key,m])=>{
- const ev=Object.values(m.events||{}).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
- const date=m.playedAt?new Date(m.playedAt+"T12:00:00").toLocaleDateString("de-DE"):(m.archivedAt?new Date(m.archivedAt).toLocaleDateString("de-DE"):"Datum unbekannt");
- const reversed=m.scrSide==="away";
- const leftName=reversed?(m.awayName||"Gastteam"):(m.homeName||"Heimteam"),rightName=reversed?(m.homeName||"SC Riessersee"):(m.awayName||"Gastteam");
- const leftLogo=reversed?m.awayLogo:m.homeLogo,rightLogo=reversed?m.homeLogo:m.awayLogo;
- const leftScore=reversed?(m.awayScore??0):(m.homeScore??0),rightScore=reversed?(m.homeScore??0):(m.awayScore??0);
- const leftImg=leftLogo?'<img src="'+safe(leftLogo)+'" alt="">':"";
- const rightImg=rightLogo?'<img src="'+safe(rightLogo)+'" alt="">':"";
- const goals=ev.filter(e=>e.kind==="goal").length,penalties=ev.filter(e=>e.kind==="penalty").length;
- return '<details class="archive-game"><summary><div class="archive-date"><span>'+safe(date)+'</span><span class="archive-matchday">'+safe(m.matchday||"Spiel")+'</span></div><div class="archive-matchup"><div class="archive-team home">'+leftImg+'<span>'+safe(leftName)+'</span></div><span class="archive-score">'+safe(leftScore)+' : '+safe(rightScore)+'</span><div class="archive-team away">'+rightImg+'<span>'+safe(rightName)+'</span></div></div><div class="archive-meta"><span>'+goals+' Tore · '+penalties+' Strafen</span><span>'+ev.length+' Ereignisse <b class="archive-chevron">⌄</b></span></div></summary>'+(isAdmin?'<div class="archive-tools"><button class="secondary edit-archive-date" data-key="'+safe(key)+'" type="button">Spieldatum ändern</button></div>':'')+'<div class="archive-events"><h3>Spielverlauf</h3>'+(ev.length?ev.map(e=>'<div class="event"><b>'+safe(e.title||"Meldung")+'</b> <span class="eventtime">'+safe(e.periodLabel||"")+(e.time?' · '+safe(e.time):"")+'</span><div class="body">'+safe(e.body||"")+'</div></div>').join(""):'<p class="muted">Keine Meldungen gespeichert.</p>')+'</div></details>';
-}).join(""):'<div class="archive-empty"><strong>Noch keine Spiele archiviert</strong><span>Abgeschlossene Spiele erscheinen hier automatisch nach dem Archivieren.</span></div>';
+ $("archiveList").innerHTML=archives.length?archives.map(([key,m])=>{const ev=Object.values(m.events||{}).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));const date=m.playedAt?new Date(m.playedAt+"T12:00:00").toLocaleDateString("de-DE"):(m.archivedAt?new Date(m.archivedAt).toLocaleDateString("de-DE"):"Datum unbekannt");const homeLogo=m.homeLogo?'<img src="'+safe(m.homeLogo)+'" alt="" onerror="this.style.display=\'none\'">':"";const awayLogo=m.awayLogo?'<img src="'+safe(m.awayLogo)+'" alt="" onerror="this.style.display=\'none\'">':"";return '<details class="archive-game"><summary><div class="archive-matchup"><div class="archive-team home">'+homeLogo+'<span>'+safe(m.homeName||"Heimteam")+'</span></div><span class="archive-score">'+safe(m.homeScore??0)+' : '+safe(m.awayScore??0)+'</span><div class="archive-team away">'+awayLogo+'<span>'+safe(m.awayName||"Gastteam")+'</span></div></div><div class="archive-meta"><span>'+safe(m.matchday||"Spiel")+' · '+safe(date)+'</span><span>'+ev.length+' Meldungen　⌄</span></div></summary>'+(isAdmin?'<div class="archive-tools"><button class="secondary edit-archive-date" data-key="'+safe(key)+'" type="button">Spieldatum ändern</button></div>':'')+'<div class="archive-events">'+(ev.length?ev.map(e=>'<div class="event"><b>'+safe(e.title||"Meldung")+'</b> <span class="eventtime">'+safe(e.periodLabel||"")+(e.time?' · '+safe(e.time):"")+'</span><div class="body">'+safe(e.body||"")+'</div></div>').join(""):'<p class="muted">Keine Meldungen gespeichert.</p>')+'</div></details>';}).join(""):'<p class="muted">Noch keine archivierten Spiele.</p>';
 }
 
 
